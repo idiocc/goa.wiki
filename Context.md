@@ -1,5 +1,7 @@
 The context is created from the base prototype for each request. It can be used to quickly access the request and response APIs, like negotiating content-encoding, or writing an object to `body` to get it serialised as JSON.
 
+The total context consists of the base-context, context-delegate-response and context-delegate-request. This is consistent with how Koa typings were written.
+
 [`import('http').IncomingMessage`](https://nodejs.org/api/http.html#http_class_http_incomingmessage) __<a name="type-httpincomingmessage">`http.IncomingMessage`</a>__: The first argument to the 'request' event.
 
 [`import('http').ServerResponse`](https://nodejs.org/api/http.html#http_response_socket) __<a name="type-httpserverresponse">`http.ServerResponse`</a>__: The second parameter to the 'request' event.
@@ -22,3 +24,4 @@ __<a name="type-_goacontext">`_goa.Context`</a>__: The context object for each r
 | __response*__    | <em>!_goa.Response</em>                                                                                                   | The reference to the response instance.                                                                                                                 |
 | __req*__         | <em><a href="#type-httpincomingmessage" title="The first argument to the 'request' event.">!http.IncomingMessage</a></em> | The message from the client.                                                                                                                            |
 | __res*__         | <em><a href="#type-httpserverresponse" title="The second parameter to the 'request' event.">!http.ServerResponse</a></em> | The response from the server.                                                                                                                           |
+

@@ -3,8 +3,10 @@
   "version": "1.0.0",
   "main": "index.js",
   "scripts": {
-    "w": "yarn-s wa wc",
+    "w": "yarn-s wa wc wrq wrs",
     "wa": "doc ../goa/wiki/Application.md -o Application.md",
+    "wrq": "doc ../goa/wiki/Request.md -o Request.md",
+    "wrs": "doc ../goa/wiki/Response.md -o Response.md",
     "wc": "doc ../goa/wiki/Context.md -o Context.md"
   },
   "repository": "git@github.com:idiocc/goa.wiki.git",
