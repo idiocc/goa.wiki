@@ -14,6 +14,7 @@
   "license": "MIT",
   "dependencies": {
     "documentary": "^1.27.7",
+    "typal": "^1.15.1",
     "yarn-s": "^1.1.0"
   }
 }
