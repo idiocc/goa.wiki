@@ -6,8 +6,6 @@ app.on('error', (err) => {
 })
 ```
 
-[`import('events').EventEmitter`](https://nodejs.org/api/events.html#events_class_eventemitter) __<a name="type-eventseventemitter">`events.EventEmitter`</a>__: All EventEmitters emit the event 'newListener' when new listeners are added and 'removeListener' when existing listeners are removed.
-
 __<a name="type-_goaapplication">`_goa.Application`</a> extends <a title="All EventEmitters emit the event 'newListener' when new listeners are added and 'removeListener' when existing listeners are removed." href="https://nodejs.org/api/events.html#events_class_eventemitter">events.EventEmitter</a>__: The application interface.
 
 |        Name        |                                                                                                                                                                                                                   Type & Description                                                                                                                                                                                                                    |    Default    |
