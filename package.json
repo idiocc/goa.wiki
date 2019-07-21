@@ -3,12 +3,15 @@
   "version": "1.0.0",
   "main": "index.js",
   "scripts": {
-    "wa": "doc ../goa/wiki/Application.md -o Application.md"
+    "w": "yarn-s wa wc",
+    "wa": "doc ../goa/wiki/Application.md -o Application.md",
+    "wc": "doc ../goa/wiki/Context.md -o Context.md"
   },
   "repository": "git@github.com:idiocc/goa.wiki.git",
   "author": "Anton <anton@adc.sh>",
   "license": "MIT",
   "dependencies": {
-    "documentary": "^1.27.7"
+    "documentary": "^1.27.7",
+    "yarn-s": "^1.1.0"
   }
 }
