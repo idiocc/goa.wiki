@@ -1,5 +1,11 @@
 The context is created from the base prototype for each request. It can be used to quickly access the request and response APIs, like negotiating content-encoding, or writing an object to `body` to get it serialised as JSON.
 
+<img src="https://github.com/idiocc/goa/blob/master/wiki/context.gif" alt="Context API">
+
+* [`_goa.Context`](#type-_goacontext)
+* [`_goa.ContextDelegatedResponse`](#type-_goacontextdelegatedresponse)
+* [`_goa.ContextDelegatedRequest`](#type-_goacontextdelegatedrequest)
+
 The total context consists of
 - the _BaseContext_ class,
 - the Request API from the _ContextDelegatedRequest_
