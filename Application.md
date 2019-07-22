@@ -6,7 +6,7 @@ app.on('error', (err) => {
 })
 ```
 
-<strong><a name="type-_goaapplication">`_goa.Application`</a> extends `<a title="All EventEmitters emit the event 'newListener' when new listeners are added and 'removeListener' when existing listeners are removed." href="https://nodejs.org/api/events.html#events_class_eventemitter">events.EventEmitter</a>`</strong>: The application interface.
+<strong><a name="type-_goaapplication">`_goa.Application`</a> extends <a title="All EventEmitters emit the event 'newListener' when new listeners are added and 'removeListener' when existing listeners are removed." href="https://nodejs.org/api/events.html#events_class_eventemitter">`events.EventEmitter`</a></strong>: The application interface.
 
 |        Name        |                                                                                                                                                                                                                   Type & Description                                                                                                                                                                                                                    |    Default    |
 | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------- |
