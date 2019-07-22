@@ -43,7 +43,7 @@ The raw request is referenced in the `ctx.req` property.
 
 In addition, there are some properties which are not delegated to the context, and can only be retrieved via the `ctx.request` object.
 
-<strong><a name="type-_goabaserequest">`_goa.BaseRequest`</a> extends `_goa.ContextDelegatedRequest`</strong>: The additional API not available via Context.
+<strong><a name="type-_goabaserequest">`_goa.BaseRequest`</a> extends <a href="#type-_goacontextdelegatedrequest" title="The request API available via Context.">_goa.ContextDelegatedRequest</a></strong>: The additional API not available via Context.
 
 |    Name     |                                  Type & Description                                   |
 | ----------- | ------------------------------------------------------------------------------------- |
@@ -51,7 +51,7 @@ In addition, there are some properties which are not delegated to the context, a
 | __length*__ | <em>?number</em><br>Return parsed Content-Length when present.                        |
 | type        | <em>string</em><br>Return the request mime type void of parameters such as "charset". |
 
-<strong><a name="type-_goarequest">`_goa.Request`</a> extends `_goa.BaseRequest`</strong>: The request object.
+<strong><a name="type-_goarequest">`_goa.Request`</a> extends <a href="#type-_goabaserequest" title="The additional API not available via Context.">_goa.BaseRequest</a></strong>: The request object.
 
 |     Name      |                                                                                        Type & Description                                                                                        |
 | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |

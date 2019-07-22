@@ -23,7 +23,7 @@ Similarly to the request, the response API is accessed from `ctx.request`, but s
 
 The rest of the properties not delegated to the context, can only be referenced from the `ctx.request` object.
 
-<strong><a name="type-_goabaseresponse">`_goa.BaseResponse`</a> extends `_goa.ContextDelegatedResponse`</strong>: The additional API not available via Context.
+<strong><a name="type-_goabaseresponse">`_goa.BaseResponse`</a> extends <a href="#type-_goacontextdelegatedresponse" title="The response API available via Context.">_goa.ContextDelegatedResponse</a></strong>: The additional API not available via Context.
 
 |     Name     |                                                                                        Type & Description                                                                                         |
 | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -33,7 +33,7 @@ The rest of the properties not delegated to the context, can only be referenced 
 | __is*__      | <em>function((string \| !Array&lt;string&gt;), ...string): (string \| boolean)</em><br>Check whether the response is one of the listed types. Pretty much the same as `this.request.is()`.        |
 | __get*__     | <em>function(string): string</em><br>Return response header. _Examples_:<li>      `this.get('Content-Type')` =&gt; `"text/plain"`</li><li>      `this.get('content-type')` => `"text/plain"`</li> |
 
-<strong><a name="type-_goaresponse">`_goa.Response`</a> extends `_goa.BaseResponse`</strong>: The response object.
+<strong><a name="type-_goaresponse">`_goa.Response`</a> extends <a href="#type-_goabaseresponse" title="The additional API not available via Context.">_goa.BaseResponse</a></strong>: The response object.
 
 |     Name     |                                                                                        Type & Description                                                                                        |
 | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
