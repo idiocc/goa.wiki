@@ -23,22 +23,22 @@ This allows to write the delegator classes, which are then extended both by the 
 
 <strong><a name="type-_goacontext">`_goa.Context`</a></strong>: The context object for each request.
 
-|       Name       |                                                                                        Type & Description                                                                                        |
-| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| __cookies*__     | <em>!_goa.Cookies</em><br>The cookies instance.                                                                                                                                                  |
-| __respond*__     | <em>boolean</em><br>To bypass Koa's built-in response handling, you may explicitly set `ctx.respond = false;`                                                                                    |
-| __originalUrl*__ | <em>string</em><br>Get request original URL.                                                                                                                                                     |
-| __state*__       | <em>Object</em><br>The recommended namespace for passing information through middleware and to your frontend views.                                                                              |
-| __inspect*__     | <em>function(): ?undefined</em><br>util.inspect() implementation, which just returns the JSON output.                                                                                            |
-| __toJSON*__      | <em>function(): ?undefined</em><br>Return JSON representation.                                                                                                                                   |
-| __assert*__      | <em>function()</em><br>Similar to .throw(), adds assertion.                                                                                                                                      |
-| __throw*__       | <em>function()</em><br>Throw an error with `msg` and optional `status` defaulting to 500. Note that these are user-level errors, and the message may be exposed to the client.                   |
-| __onerror*__     | <em>function(!Error): void</em><br>Default error handling.                                                                                                                                       |
-| __app*__         | <em>!_goa.Application</em><br>The reference to the application.                                                                                                                                  |
-| __request*__     | <em>!_goa.Request</em><br>The reference to the request instance.                                                                                                                                 |
-| __response*__    | <em>!_goa.Response</em><br>The reference to the response instance.                                                                                                                               |
-| __req*__         | <em><a href="https://nodejs.org/api/http.html#http_class_http_incomingmessage" title="The first argument to the 'request' event.">!http.IncomingMessage</a></em><br>The message from the client. |
-| __res*__         | <em><a href="https://nodejs.org/api/http.html#http_response_socket" title="The second parameter to the 'request' event.">!http.ServerResponse</a></em><br>The response from the server.          |
+|       Name       |                                                                                                Type & Description                                                                                                |
+| ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| __cookies*__     | <em><a href="https://github.com/idiocc/cookies/wiki/Cookies-Class#type-cookies" title="The interface for Cookies: signed and unsigned cookies based on Keygrip.">!_goa.Cookies</a></em><br>The cookies instance. |
+| __respond*__     | <em>boolean</em><br>To bypass Koa's built-in response handling, you may explicitly set `ctx.respond = false;`                                                                                                    |
+| __originalUrl*__ | <em>string</em><br>Get request original URL.                                                                                                                                                                     |
+| __state*__       | <em>Object</em><br>The recommended namespace for passing information through middleware and to your frontend views.                                                                                              |
+| __inspect*__     | <em>function(): ?undefined</em><br>util.inspect() implementation, which just returns the JSON output.                                                                                                            |
+| __toJSON*__      | <em>function(): ?undefined</em><br>Return JSON representation.                                                                                                                                                   |
+| __assert*__      | <em>function()</em><br>Similar to .throw(), adds assertion.                                                                                                                                                      |
+| __throw*__       | <em>function()</em><br>Throw an error with `msg` and optional `status` defaulting to 500. Note that these are user-level errors, and the message may be exposed to the client.                                   |
+| __onerror*__     | <em>function(!Error): void</em><br>Default error handling.                                                                                                                                                       |
+| __app*__         | <em>!_goa.Application</em><br>The reference to the application.                                                                                                                                                  |
+| __request*__     | <em>!_goa.Request</em><br>The reference to the request instance.                                                                                                                                                 |
+| __response*__    | <em>!_goa.Response</em><br>The reference to the response instance.                                                                                                                                               |
+| __req*__         | <em><a href="https://nodejs.org/api/http.html#http_class_http_incomingmessage" title="The first argument to the 'request' event.">!http.IncomingMessage</a></em><br>The message from the client.                 |
+| __res*__         | <em><a href="https://nodejs.org/api/http.html#http_response_socket" title="The second parameter to the 'request' event.">!http.ServerResponse</a></em><br>The response from the server.                          |
 
 The base _Context_ contains the cookies, error throwing, state and other APIs, and also allows to access the request and response instances.
 
