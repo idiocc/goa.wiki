@@ -35,10 +35,10 @@ The rest of the properties not delegated to the context, can only be referenced 
 
 <strong><a name="type-_goaresponse">`_goa.Response`</a> extends `_goa.BaseResponse`</strong>: The response object.
 
-|     Name     |                        Type & Description                        |
-| ------------ | ---------------------------------------------------------------- |
-| __app*__     | <em>!_goa.Application</em><br>The reference to the application.  |
-| __ctx*__     | <em>!_goa.Context</em><br>The reference to the context instance. |
-| __request*__ | <em>!_goa.Request</em><br>The reference to the request instance. |
-| __req*__     | <em>!http.IncomingMessage</em><br>The message from the client.   |
-| __res*__     | <em>!http.ServerResponse</em><br>The response from the server.   |
+|     Name     |                                                                                        Type & Description                                                                                        |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| __app*__     | <em>!_goa.Application</em><br>The reference to the application.                                                                                                                                  |
+| __ctx*__     | <em>!_goa.Context</em><br>The reference to the context instance.                                                                                                                                 |
+| __request*__ | <em>!_goa.Request</em><br>The reference to the request instance.                                                                                                                                 |
+| __req*__     | <em><a href="https://nodejs.org/api/http.html#http_class_http_incomingmessage" title="The first argument to the 'request' event.">!http.IncomingMessage</a></em><br>The message from the client. |
+| __res*__     | <em><a href="https://nodejs.org/api/http.html#http_response_socket" title="The second parameter to the 'request' event.">!http.ServerResponse</a></em><br>The response from the server.          |
