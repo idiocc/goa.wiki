@@ -37,8 +37,8 @@ The rest of the properties not delegated to the context, can only be referenced 
 
 |     Name     |                                                                                        Type & Description                                                                                        |
 | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| __app*__     | <em>!_goa.Application</em><br>The reference to the application.                                                                                                                                  |
-| __ctx*__     | <em>!_goa.Context</em><br>The reference to the context instance.                                                                                                                                 |
-| __request*__ | <em>!_goa.Request</em><br>The reference to the request instance.                                                                                                                                 |
+| __app*__     | <em><a href="Application#type-_goaapplication" title="The application interface.">!_goa.Application</a></em><br>The reference to the application.                                                |
+| __ctx*__     | <em><a href="Context#type-_goacontext" title="The context object.">!_goa.Context</a></em><br>The reference to the context instance.                                                              |
+| __request*__ | <em><a href="Request#type-_goarequest" title="The request object.">!_goa.Request</a></em><br>The reference to the request instance.                                                              |
 | __req*__     | <em><a href="https://nodejs.org/api/http.html#http_class_http_incomingmessage" title="The first argument to the 'request' event.">!http.IncomingMessage</a></em><br>The message from the client. |
 | __res*__     | <em><a href="https://nodejs.org/api/http.html#http_response_socket" title="The second parameter to the 'request' event.">!http.ServerResponse</a></em><br>The response from the server.          |
