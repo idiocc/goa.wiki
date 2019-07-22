@@ -6,7 +6,7 @@ app.on('error', (err) => {
 })
 ```
 
-__<a name="type-_goaapplication">`_goa.Application`</a> extends <a title="All EventEmitters emit the event 'newListener' when new listeners are added and 'removeListener' when existing listeners are removed." href="https://nodejs.org/api/events.html#events_class_eventemitter">events.EventEmitter</a>__: The application interface.
+<strong><a name="type-_goaapplication">`_goa.Application`</a> extends `<a title="All EventEmitters emit the event 'newListener' when new listeners are added and 'removeListener' when existing listeners are removed." href="https://nodejs.org/api/events.html#events_class_eventemitter">events.EventEmitter</a>`</strong>: The application interface.
 
 |        Name        |                                                                                                                                                                                                                   Type & Description                                                                                                                                                                                                                    |    Default    |
 | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------- |
@@ -25,4 +25,4 @@ __<a name="type-_goaapplication">`_goa.Application`</a> extends <a title="All Ev
 | __onerror*__       | <em>function(!Error)</em><br>`＠private` Default error handler.                                                                                                                                                                                                                                                                                                                                                                                          | -             |
 | subdomainOffset    | <em>number</em><br>For example, if the domain is "tobi.ferrets.example.com": If `app.subdomainOffset` is not set, request.subdomains is `["ferrets", "tobi"]`. If `app.subdomainOffset` is 3, request.subdomains is `["tobi"]`.                                                                                                                                                                                                                         | -             |
 
-`function(!_goa.Context, !Function): *` __<a name="type-_goamiddleware">`_goa.Middleware`</a>__
+`function(!_goa.Context, !Function): *` <strong><a name="type-_goamiddleware">`_goa.Middleware`</a></strong>
