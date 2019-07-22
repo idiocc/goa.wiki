@@ -3,11 +3,12 @@
   "version": "1.0.0",
   "main": "index.js",
   "scripts": {
-    "w": "yarn-s wa wc wrq wrs",
+    "w": "yarn-s wa wc wrq wrs wf",
     "wa": "doc ../goa/wiki/Application.md -o Application.md",
     "wrq": "doc ../goa/wiki/Request.md -o Request.md",
-    "wrs": "doc ../goa/wiki/Response.md -o Response.md",
-    "wc": "doc ../goa/wiki/Context.md -o Context.md"
+    "wc": "doc ../goa/wiki/Context.md -o Context.md",
+    "wf": "doc ../goa/wiki/_Footer.md -o _Footer.md",
+    "wrs": "doc ../goa/wiki/Response.md -o Response.md"
   },
   "repository": "git@github.com:idiocc/goa.wiki.git",
   "author": "Anton <anton@adc.sh>",
