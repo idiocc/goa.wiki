@@ -21,7 +21,7 @@ The total context consists of
 
 This allows to write the delegator classes, which are then extended both by the context, and the request/response objects themselves. This is consistent with how Koa typings were written.
 
-__<a name="type-_goacontext">`_goa.Context`</a>__: The context object for each request.
+<strong><a name="type-_goacontext">`_goa.Context`</a></strong>: The context object for each request.
 
 |       Name       |                                                                                        Type & Description                                                                                        |
 | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -42,7 +42,7 @@ __<a name="type-_goacontext">`_goa.Context`</a>__: The context object for each r
 
 The base _Context_ contains the cookies, error throwing, state and other APIs, and also allows to access the request and response instances.
 
-__<a name="type-_goacontextdelegatedresponse">`_goa.ContextDelegatedResponse`</a>__: The response API available via Context.
+<strong><a name="type-_goacontextdelegatedresponse">`_goa.ContextDelegatedResponse`</a></strong>: The response API available via Context.
 
 |       Name        |                                                                                                                                                                                           Type & Description                                                                                                                                                                                           |
 | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -65,7 +65,7 @@ __<a name="type-_goacontextdelegatedresponse">`_goa.ContextDelegatedResponse`</a
 
 The methods from the [_Response_](Response.md) API are proxied in the context.
 
-__<a name="type-_goacontextdelegatedrequest">`_goa.ContextDelegatedRequest`</a>__: The request API available via Context.
+<strong><a name="type-_goacontextdelegatedrequest">`_goa.ContextDelegatedRequest`</a></strong>: The request API available via Context.
 
 |         Name          |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               Type & Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
 | --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

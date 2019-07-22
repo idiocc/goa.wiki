@@ -1,6 +1,6 @@
 Similarly to the request, the response API is accessed from `ctx.request`, but some methods are also available in the `ctx` itself.
 
-__<a name="type-_goacontextdelegatedresponse">`_goa.ContextDelegatedResponse`</a>__: The response API available via Context.
+<strong><a name="type-_goacontextdelegatedresponse">`_goa.ContextDelegatedResponse`</a></strong>: The response API available via Context.
 
 |       Name        |                                                                                                                                                                                           Type & Description                                                                                                                                                                                           |
 | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -23,7 +23,7 @@ __<a name="type-_goacontextdelegatedresponse">`_goa.ContextDelegatedResponse`</a
 
 The rest of the properties not delegated to the context, can only be referenced from the `ctx.request` object.
 
-__<a name="type-_goabaseresponse">`_goa.BaseResponse`</a> extends _goa.ContextDelegatedResponse__: The additional API not available via Context.
+<strong><a name="type-_goabaseresponse">`_goa.BaseResponse`</a> extends `_goa.ContextDelegatedResponse`</strong>: The additional API not available via Context.
 
 |     Name     |                                                                                        Type & Description                                                                                         |
 | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -33,7 +33,7 @@ __<a name="type-_goabaseresponse">`_goa.BaseResponse`</a> extends _goa.ContextDe
 | __is*__      | <em>function((string \| !Array&lt;string&gt;), ...string): (string \| boolean)</em><br>Check whether the response is one of the listed types. Pretty much the same as `this.request.is()`.        |
 | __get*__     | <em>function(string): string</em><br>Return response header. _Examples_:<li>      `this.get('Content-Type')` =&gt; `"text/plain"`</li><li>      `this.get('content-type')` => `"text/plain"`</li> |
 
-__<a name="type-_goaresponse">`_goa.Response`</a> extends _goa.BaseResponse__: The response object.
+<strong><a name="type-_goaresponse">`_goa.Response`</a> extends `_goa.BaseResponse`</strong>: The response object.
 
 |     Name     |                        Type & Description                        |
 | ------------ | ---------------------------------------------------------------- |
