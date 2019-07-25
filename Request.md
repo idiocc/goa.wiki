@@ -228,8 +228,8 @@ _Examples_:
  <tr>
   <td>Return subdomains as an array.
 Subdomains are the dot-separated parts of the host before the main domain of the app. By default, the domain of the app is assumed to be the last two parts of the host. This can be changed by setting <code>app.subdomainOffset</code>. For example, if the domain is "tobi.ferrets.example.com":
-- If <code>app.subdomainOffset</code> is not set, this.subdomains is <code>["ferrets", "tobi"]</code>.
-- If <code>app.subdomainOffset</code> is 3, this.subdomains is <code>["tobi"]</code>.</td>
+<li>If <code>app.subdomainOffset</code> is not set, this.subdomains is <code>["ferrets", "tobi"]</code>.</li>
+<li>If <code>app.subdomainOffset</code> is 3, this.subdomains is <code>["tobi"]</code>.</li></td>
  </tr>
  <tr>
   <td rowSpan="3" align="center"><strong>protocol*</strong></td>

@@ -6,7 +6,7 @@ app.on('error', (err) => {
 })
 ```
 
-<strong><a name="type-_goaapplication">`_goa.Application`</a> extends <a href="https://nodejs.org/api/events.html#events_class_eventemitter">`events.EventEmitter`</a></strong>: The application interface.
+<strong><a name="type-_goaapplication">`_goa.Application`</a> extends <a title="Emits named events that cause listeners to be called." href="https://nodejs.org/api/events.html#events_class_eventemitter">`events.EventEmitter`</a></strong>: The application interface.
 <table>
  <thead><tr>
   <th>Name</th>
