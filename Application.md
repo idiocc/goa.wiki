@@ -142,4 +142,4 @@ app.on('error', (err) => {
 </table>
 
 
-`function(!_goa.Context, !Function): *` <strong><a name="type-_goamiddleware">`_goa.Middleware`</a></strong>: The function to handle requests which can be installed with the `.use` method.
+<code>function(<a href="Context#type-_goacontext" title="The context object for each request.">!_goa.Context</a>, !Function): *</code> <strong><a name="type-_goamiddleware">`_goa.Middleware`</a></strong>: The function to handle requests which can be installed with the `.use` method.
