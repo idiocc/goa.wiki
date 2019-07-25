@@ -238,14 +238,6 @@ The rest of the properties not delegated to the context, can only be referenced 
   <td>Return response header, alias as <code>response.header</code> (<em>OutgoingHttpHeaders</em>).</td>
  </tr>
  <tr>
-  <td rowSpan="3" align="center"><strong>is*</strong></td>
-  <td><em>function((string | !Array&lt;string&gt;), ...string): (string | boolean)</em></td>
- </tr>
- <tr></tr>
- <tr>
-  <td>Check whether the response is one of the listed types. Pretty much the same as <code>this.request.is()</code>.</td>
- </tr>
- <tr>
   <td rowSpan="3" align="center"><strong>get*</strong></td>
   <td><em>function(string): string</em></td>
  </tr>
@@ -262,6 +254,14 @@ this.get('Content-Type') // => "text/plain"
 this.get('content-type') // => "text/plain"
 ```
   </td>
+ </tr>
+ <tr>
+  <td rowSpan="3" align="center"><strong>is*</strong></td>
+  <td><em>function((string | !Array&lt;string&gt;), ...string): (string | boolean)</em></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>Check whether the response is one of the listed types. Pretty much the same as <code>this.request.is()</code>.</td>
  </tr>
 </table>
 
