@@ -43,14 +43,6 @@ this.redirect('http://google.com')
   <td>Remove header <code>field</code>.</td>
  </tr>
  <tr>
-  <td rowSpan="3" align="center"><strong>vary*</strong></td>
-  <td><em>function(string): void</em></td>
- </tr>
- <tr></tr>
- <tr>
-  <td>Vary on <code>field</code>.</td>
- </tr>
- <tr>
   <td rowSpan="3" align="center"><strong>set*</strong></td>
   <td><em>function((string | !Object), (string | !Array | number)=): void</em></td>
  </tr>
@@ -68,6 +60,14 @@ this.set('Accept', 'application/json')
 this.set({ Accept: 'text/plain', 'X-API-Key': 'tobi' })
 ```
   </td>
+ </tr>
+ <tr>
+  <td rowSpan="3" align="center"><strong>vary*</strong></td>
+  <td><em>function(string): void</em></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>Vary on <code>field</code>.</td>
  </tr>
  <tr>
   <td rowSpan="3" align="center"><strong>append*</strong></td>
@@ -151,6 +151,14 @@ this.type = 'png'
   </td>
  </tr>
  <tr>
+  <td rowSpan="3" align="center"><strong>writable*</strong></td>
+  <td><em>boolean</em></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>Checks if the request is writable. Tests for the existence of the socket as <em>Node.JS</em> sometimes does not set it.</td>
+ </tr>
+ <tr>
   <td rowSpan="3" align="center"><strong>lastModified*</strong></td>
   <td><em>(string | Date)</em></td>
  </tr>
@@ -167,6 +175,14 @@ this.response.lastModified = new Date()
 this.response.lastModified = '2013-09-13'
 ```
   </td>
+ </tr>
+ <tr>
+  <td rowSpan="3" align="center"><strong>headerSent*</strong></td>
+  <td><em>boolean</em></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>Check if a header has been written to the socket.</td>
  </tr>
  <tr>
   <td rowSpan="3" align="center"><strong>etag*</strong></td>
@@ -186,22 +202,6 @@ this.response.etag = '"md5hashsum"'
 this.response.etag = 'W/"123456789"'
 ```
   </td>
- </tr>
- <tr>
-  <td rowSpan="3" align="center"><strong>headerSent*</strong></td>
-  <td><em>boolean</em></td>
- </tr>
- <tr></tr>
- <tr>
-  <td>Check if a header has been written to the socket.</td>
- </tr>
- <tr>
-  <td rowSpan="3" align="center"><strong>writable*</strong></td>
-  <td><em>boolean</em></td>
- </tr>
- <tr></tr>
- <tr>
-  <td>Checks if the request is writable. Tests for the existence of the socket as <em>Node.JS</em> sometimes does not set it.</td>
  </tr>
 </table>
 
