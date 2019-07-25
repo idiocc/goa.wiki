@@ -33,7 +33,7 @@ app.on('error', (err) => {
  </tr>
  <tr>
   <td rowSpan="3" align="center"><strong>context*</strong></td>
-  <td><em><a href="Context#type-_goacontext" title="<should be dynamic> The context object.">!_goa.Context</a></em></td>
+  <td><em><a href="Context#type-_goacontext" title="The context object for each request.">!_goa.Context</a></em></td>
   <td rowSpan="3">-</td>
  </tr>
  <tr></tr>
@@ -42,7 +42,7 @@ app.on('error', (err) => {
  </tr>
  <tr>
   <td rowSpan="3" align="center"><strong>request*</strong></td>
-  <td><em><a href="Request#type-_goarequest" title="<should be dynamic> The request object.">!_goa.Request</a></em></td>
+  <td><em><a href="Request#type-_goarequest" title="The request object.">!_goa.Request</a></em></td>
   <td rowSpan="3">-</td>
  </tr>
  <tr></tr>
@@ -51,7 +51,7 @@ app.on('error', (err) => {
  </tr>
  <tr>
   <td rowSpan="3" align="center"><strong>response*</strong></td>
-  <td><em><a href="Response#type-_goaresponse" title="<should be dynamic> The response object.">!_goa.Response</a></em></td>
+  <td><em><a href="Response#type-_goaresponse" title="The response object.">!_goa.Response</a></em></td>
   <td rowSpan="3">-</td>
  </tr>
  <tr></tr>

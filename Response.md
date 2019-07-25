@@ -166,7 +166,7 @@ The rest of the properties not delegated to the context, can only be referenced 
  </tr></thead>
  <tr>
   <td rowSpan="3" align="center"><strong>socket*</strong></td>
-  <td><em>!net.Socket</em></td>
+  <td><em><a href="https://nodejs.org/api/net.html#net_class_net_socket" title="The socket underlying the request.">!net.Socket</a></em></td>
  </tr>
  <tr></tr>
  <tr>
@@ -216,7 +216,7 @@ The rest of the properties not delegated to the context, can only be referenced 
  </tr></thead>
  <tr>
   <td rowSpan="3" align="center"><strong>app*</strong></td>
-  <td><em><a href="Application#type-_goaapplication" title="The application interface.">!_goa.Application</a></em></td>
+  <td><em><a href="#type-_goaapplication" title="The application interface.">!_goa.Application</a></em></td>
  </tr>
  <tr></tr>
  <tr>
@@ -224,7 +224,7 @@ The rest of the properties not delegated to the context, can only be referenced 
  </tr>
  <tr>
   <td rowSpan="3" align="center"><strong>ctx*</strong></td>
-  <td><em><a href="Context#type-_goacontext" title="The context object.">!_goa.Context</a></em></td>
+  <td><em><a href="Context#type-_goacontext" title="The context object for each request.">!_goa.Context</a></em></td>
  </tr>
  <tr></tr>
  <tr>

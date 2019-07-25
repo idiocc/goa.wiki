@@ -99,7 +99,7 @@ This allows to write the delegator classes, which are then extended both by the 
  </tr>
  <tr>
   <td rowSpan="3" align="center"><strong>app*</strong></td>
-  <td><em><a href="Application#type-_goaapplication" title="The application interface.">!_goa.Application</a></em></td>
+  <td><em><a href="#type-_goaapplication" title="The application interface.">!_goa.Application</a></em></td>
  </tr>
  <tr></tr>
  <tr>

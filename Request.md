@@ -365,7 +365,7 @@ In addition, there are some properties which are not delegated to the context, a
  </tr></thead>
  <tr>
   <td rowSpan="3" align="center"><strong>app*</strong></td>
-  <td><em><a href="Application#type-_goaapplication" title="The application interface.">!_goa.Application</a></em></td>
+  <td><em><a href="#type-_goaapplication" title="The application interface.">!_goa.Application</a></em></td>
  </tr>
  <tr></tr>
  <tr>
@@ -373,7 +373,7 @@ In addition, there are some properties which are not delegated to the context, a
  </tr>
  <tr>
   <td rowSpan="3" align="center"><strong>ctx*</strong></td>
-  <td><em><a href="Context#type-_goacontext" title="The context object.">!_goa.Context</a></em></td>
+  <td><em><a href="Context#type-_goacontext" title="The context object for each request.">!_goa.Context</a></em></td>
  </tr>
  <tr></tr>
  <tr>
