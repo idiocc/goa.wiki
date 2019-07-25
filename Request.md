@@ -88,15 +88,18 @@ _Examples_:
  </tr>
  <tr></tr>
  <tr>
-  <td>Return request header. The <code>Referrer</code> header field is special-cased, both <code>Referrer</code> and <code>Referer</code> are interchangeable.
+  <td>
 
-<em>Examples</em>:
+Return request header. The `Referrer` header field is special-cased, both `Referrer` and `Referer` are interchangeable.
+
+_Examples_:
 
 ```js
 this.get('Content-Type') => "text/plain"
 this.get('content-type') => "text/plain"
 this.get('Something') => undefined
-```</td>
+```
+  </td>
  </tr>
  <tr>
   <td rowSpan="3" align="center"><strong>is*</strong></td>
@@ -145,7 +148,7 @@ _Examples_:
  </tr>
  <tr>
   <td rowSpan="3" align="center"><strong>socket*</strong></td>
-  <td><em><a href="https://nodejs.org/api/net.html#net<em>class</em>net_socket" title="The socket underlying the request.">net.Socket</a></em></td>
+  <td><em><a href="https://nodejs.org/api/net.html#net_class_net_socket" title="The socket underlying the request.">net.Socket</a></em></td>
  </tr>
  <tr></tr>
  <tr>
@@ -193,7 +196,7 @@ _Examples_:
  </tr>
  <tr>
   <td rowSpan="3" align="center"><strong>accept*</strong></td>
-  <td><em><a href="https://github.com/idiocc/accepts/wiki/Accepts#type-<em>goaaccepts" title="The </em>Accepts<em> API."></em>goa.Accepts</a></em></td>
+  <td><em><a href="https://github.com/idiocc/accepts/wiki/Accepts#type-_goaaccepts" title="The _Accepts_ API.">_goa.Accepts</a></em></td>
  </tr>
  <tr></tr>
  <tr>
@@ -252,7 +255,7 @@ Subdomains are the dot-separated parts of the host before the main domain of the
  </tr>
  <tr>
   <td rowSpan="3" align="center"><strong>URL*</strong></td>
-  <td><em>(<a href="https://nodejs.org/api/url.html#url<em>class</em>url" title="Browser-compatible URL class, implemented by following the <code>WHATWG</code> URL Standard.">url.URL</a> | Object)</em></td>
+  <td><em>(<a href="https://nodejs.org/api/url.html#url_class_url" title="Browser-compatible URL class, implemented by following the `WHATWG` URL Standard.">url.URL</a> | Object)</em></td>
  </tr>
  <tr></tr>
  <tr>
@@ -360,7 +363,7 @@ In addition, there are some properties which are not delegated to the context, a
  </tr></thead>
  <tr>
   <td rowSpan="3" align="center"><strong>app*</strong></td>
-  <td><em><a href="Application#type-<em>goaapplication" title="The application interface.">!</em>goa.Application</a></em></td>
+  <td><em><a href="Application#type-_goaapplication" title="The application interface.">!_goa.Application</a></em></td>
  </tr>
  <tr></tr>
  <tr>
@@ -368,7 +371,7 @@ In addition, there are some properties which are not delegated to the context, a
  </tr>
  <tr>
   <td rowSpan="3" align="center"><strong>ctx*</strong></td>
-  <td><em><a href="Context#type-<em>goacontext" title="The context object.">!</em>goa.Context</a></em></td>
+  <td><em><a href="Context#type-_goacontext" title="The context object.">!_goa.Context</a></em></td>
  </tr>
  <tr></tr>
  <tr>
@@ -376,7 +379,7 @@ In addition, there are some properties which are not delegated to the context, a
  </tr>
  <tr>
   <td rowSpan="3" align="center"><strong>response*</strong></td>
-  <td><em><a href="Response#type-<em>goaresponse" title="The response object.">!</em>goa.Response</a></em></td>
+  <td><em><a href="Response#type-_goaresponse" title="The response object.">!_goa.Response</a></em></td>
  </tr>
  <tr></tr>
  <tr>
@@ -384,7 +387,7 @@ In addition, there are some properties which are not delegated to the context, a
  </tr>
  <tr>
   <td rowSpan="3" align="center"><strong>req*</strong></td>
-  <td><em><a href="https://nodejs.org/api/http.html#http<em>class</em>http_incomingmessage" title="The first argument to the 'request' event.">!http.IncomingMessage</a></em></td>
+  <td><em><a href="https://nodejs.org/api/http.html#http_class_http_incomingmessage" title="The first argument to the 'request' event.">!http.IncomingMessage</a></em></td>
  </tr>
  <tr></tr>
  <tr>
@@ -392,7 +395,7 @@ In addition, there are some properties which are not delegated to the context, a
  </tr>
  <tr>
   <td rowSpan="3" align="center"><strong>res*</strong></td>
-  <td><em><a href="https://nodejs.org/api/http.html#http<em>response</em>socket" title="The second parameter to the 'request' event.">!http.ServerResponse</a></em></td>
+  <td><em><a href="https://nodejs.org/api/http.html#http_response_socket" title="The second parameter to the 'request' event.">!http.ServerResponse</a></em></td>
  </tr>
  <tr></tr>
  <tr>
