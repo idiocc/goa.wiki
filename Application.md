@@ -6,7 +6,7 @@ app.on('error', (err) => {
 })
 ```
 
-<strong><a name="type-_goaapplication">`_goa.Application`</a> extends <a title="All EventEmitters emit the event 'newListener' when new listeners are added and 'removeListener' when existing listeners are removed." href="https://nodejs.org/api/events.html#events_class_eventemitter">`events.EventEmitter`</a></strong>: The application interface.
+<strong><a name="type-_goaapplication">`_goa.Application`</a> extends <a href="https://nodejs.org/api/events.html#events_class_eventemitter">`events.EventEmitter`</a></strong>: The application interface.
 <table>
  <thead><tr>
   <th>Name</th>
@@ -105,7 +105,7 @@ app.on('error', (err) => {
  </tr>
  <tr>
   <td rowSpan="3" align="center"><strong>callback*</strong></td>
-  <td><em>function(): function(<a href="https://nodejs.org/api/http.html#http_class_http_incomingmessage" title="The first argument to the 'request' event.">!http.IncomingMessage</a>, <a href="https://nodejs.org/api/http.html#http_response_socket" title="The second parameter to the 'request' event.">!http.ServerResponse</a>)</em></td>
+  <td><em>function(): function(<a href="https://nodejs.org/api/http.html#http_class_http_incomingmessage" title="The first argument to the &quot;request&quot; event.">!http.IncomingMessage</a>, <a href="https://nodejs.org/api/http.html#http_class_http_serverresponse" title="The second parameter to the &quot;request&quot; event.">!http.ServerResponse</a>)</em></td>
   <td rowSpan="3">-</td>
  </tr>
  <tr></tr>
@@ -114,7 +114,7 @@ app.on('error', (err) => {
  </tr>
  <tr>
   <td rowSpan="3" align="center"><strong>createContext*</strong></td>
-  <td><em>function(<a href="https://nodejs.org/api/http.html#http_class_http_incomingmessage" title="The first argument to the 'request' event.">!http.IncomingMessage</a>, <a href="https://nodejs.org/api/http.html#http_response_socket" title="The second parameter to the 'request' event.">!http.ServerResponse</a>)</em></td>
+  <td><em>function(<a href="https://nodejs.org/api/http.html#http_class_http_incomingmessage" title="The first argument to the &quot;request&quot; event.">!http.IncomingMessage</a>, <a href="https://nodejs.org/api/http.html#http_class_http_serverresponse" title="The second parameter to the &quot;request&quot; event.">!http.ServerResponse</a>)</em></td>
   <td rowSpan="3">-</td>
  </tr>
  <tr></tr>

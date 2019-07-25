@@ -99,7 +99,7 @@ This allows to write the delegator classes, which are then extended both by the 
  </tr>
  <tr>
   <td rowSpan="3" align="center"><strong>app*</strong></td>
-  <td><em><a href="#type-_goaapplication" title="The application interface.">!_goa.Application</a></em></td>
+  <td><em><a href="Application#type-_goaapplication" title="The application interface.">!_goa.Application</a></em></td>
  </tr>
  <tr></tr>
  <tr>
@@ -123,7 +123,7 @@ This allows to write the delegator classes, which are then extended both by the 
  </tr>
  <tr>
   <td rowSpan="3" align="center"><strong>req*</strong></td>
-  <td><em><a href="https://nodejs.org/api/http.html#http_class_http_incomingmessage" title="The first argument to the 'request' event.">!http.IncomingMessage</a></em></td>
+  <td><em><a href="https://nodejs.org/api/http.html#http_class_http_incomingmessage" title="The first argument to the &quot;request&quot; event.">!http.IncomingMessage</a></em></td>
  </tr>
  <tr></tr>
  <tr>
@@ -131,7 +131,7 @@ This allows to write the delegator classes, which are then extended both by the 
  </tr>
  <tr>
   <td rowSpan="3" align="center"><strong>res*</strong></td>
-  <td><em><a href="https://nodejs.org/api/http.html#http_response_socket" title="The second parameter to the 'request' event.">!http.ServerResponse</a></em></td>
+  <td><em><a href="https://nodejs.org/api/http.html#http_class_http_serverresponse" title="The second parameter to the &quot;request&quot; event.">!http.ServerResponse</a></em></td>
  </tr>
  <tr></tr>
  <tr>
