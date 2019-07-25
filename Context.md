@@ -99,7 +99,7 @@ This allows to write the delegator classes, which are then extended both by the 
  </tr>
  <tr>
   <td rowSpan="3" align="center"><strong>app*</strong></td>
-  <td><em><a href="Application#type-<em>goaapplication" title="The application interface.">!</em>goa.Application</a></em></td>
+  <td><em><a href="Application#type-_goaapplication" title="The application interface.">!_goa.Application</a></em></td>
  </tr>
  <tr></tr>
  <tr>
@@ -107,7 +107,7 @@ This allows to write the delegator classes, which are then extended both by the 
  </tr>
  <tr>
   <td rowSpan="3" align="center"><strong>request*</strong></td>
-  <td><em><a href="Request#type-<em>goarequest" title="The request object.">!</em>goa.Request</a></em></td>
+  <td><em><a href="Request#type-_goarequest" title="The request object.">!_goa.Request</a></em></td>
  </tr>
  <tr></tr>
  <tr>
@@ -115,7 +115,7 @@ This allows to write the delegator classes, which are then extended both by the 
  </tr>
  <tr>
   <td rowSpan="3" align="center"><strong>response*</strong></td>
-  <td><em><a href="Response#type-<em>goaresponse" title="The response object.">!</em>goa.Response</a></em></td>
+  <td><em><a href="Response#type-_goaresponse" title="The response object.">!_goa.Response</a></em></td>
  </tr>
  <tr></tr>
  <tr>
@@ -123,7 +123,7 @@ This allows to write the delegator classes, which are then extended both by the 
  </tr>
  <tr>
   <td rowSpan="3" align="center"><strong>req*</strong></td>
-  <td><em><a href="https://nodejs.org/api/http.html#http<em>class</em>http_incomingmessage" title="The first argument to the 'request' event.">!http.IncomingMessage</a></em></td>
+  <td><em><a href="https://nodejs.org/api/http.html#http_class_http_incomingmessage" title="The first argument to the 'request' event.">!http.IncomingMessage</a></em></td>
  </tr>
  <tr></tr>
  <tr>
@@ -131,7 +131,7 @@ This allows to write the delegator classes, which are then extended both by the 
  </tr>
  <tr>
   <td rowSpan="3" align="center"><strong>res*</strong></td>
-  <td><em><a href="https://nodejs.org/api/http.html#http<em>response</em>socket" title="The second parameter to the 'request' event.">!http.ServerResponse</a></em></td>
+  <td><em><a href="https://nodejs.org/api/http.html#http_response_socket" title="The second parameter to the 'request' event.">!http.ServerResponse</a></em></td>
  </tr>
  <tr></tr>
  <tr>
@@ -335,21 +335,46 @@ The methods from the [_Response_](Response.md) API are proxied in the context.
  </tr>
  <tr></tr>
  <tr>
-  <td>Check if the given <code>type(s)</code> is acceptable, returning the best match when true, otherwise <code>undefined</code>, in which case you should respond with 406 "Not Acceptable".
-The <code>type</code> value may be a single mime type string such as "application/json", the extension name such as "json" or an array <code>["json", "html", "text/plain"]</code>. When a list or array is given the <em>best</em> match, if any is returned.
-<em>Examples</em>:
-- [Accept: text/html] <code>this.accepts('html') =&gt; "html"</code>
-- [Accept: text/*, application/json]
-  <code>this.accepts('html') => "html"</code>
-  <code>this.accepts('text/html') => "text/html"</code>
-  <code>this.accepts('json', 'text') => "json"</code>
-  <code>this.accepts('application/json') => "application/json"</code>
-- [Accept: text/*, application/json]
-  <code>this.accepts('image/png') => undefined</code>
-  <code>this.accepts('png') => undefined</code>
-- [Accept: text/*;q=.5, application/json]
-  <code>this.accepts(['html', 'json']) => "json"</code>
-  <code>this.accepts('html', 'json') => "json"</code></td>
+  <td>
+
+Check if the given `type(s)` is acceptable, returning the best match when true, otherwise `false`, in which case you should respond with 406 "Not Acceptable".
+
+The `type` value may be a single mime type string such as "application/json", the extension name such as "json" or an array `["json", "html", "text/plain"]`. When a list or array is given the _best_ match, if any is returned. When no types are given as arguments, returns all types accepted by the client in the preference order.
+
+_Examples_:
+
+- Accept: text/html
+
+    ```js
+    this.types('html') => "html"
+    ```
+- Accept: text/＊, application/json
+
+    ```js
+    this.types('html') => "html"
+    this.types('text/html') => "text/html"
+    this.types('json', 'text') => "json"
+    this.types('application/json') => "application/json"
+    ```
+- Accept: text/＊, application/json
+
+    ```js
+    this.types('image/png') => false
+    this.types('png') => false
+    ```
+- Accept: text/＊;q=.5, application/json
+
+    ```js
+    this.types(['html', 'json']) => "json"
+    this.types('html', 'json') => "json"
+    ```
+- Accept: application/＊;q=0.2, image/jpeg;q=0.8, text/html, text/plain
+
+    ```js
+    this.types() => ["text/html", "text/plain",
+      "image/jpeg", "application/＊"]
+    ```
+  </td>
  </tr>
  <tr>
   <td rowSpan="3" align="center"><strong>get*</strong></td>
@@ -357,28 +382,49 @@ The <code>type</code> value may be a single mime type string such as "applicatio
  </tr>
  <tr></tr>
  <tr>
-  <td>Return request header. The <code>Referrer</code> header field is special-cased, both <code>Referrer</code> and <code>Referer</code> are interchangeable. <em>Examples</em>:
-- <code>this.get('Content-Type') =&gt; "text/plain"</code>
-- <code>this.get('content-type') => "text/plain"</code>
-- <code>this.get('Something') => undefined</code></td>
+  <td>
+
+Return request header. The `Referrer` header field is special-cased, both `Referrer` and `Referer` are interchangeable.
+
+_Examples_:
+
+```js
+this.get('Content-Type') => "text/plain"
+this.get('content-type') => "text/plain"
+this.get('Something') => undefined
+```
+  </td>
  </tr>
  <tr>
   <td rowSpan="3" align="center"><strong>is*</strong></td>
-  <td><em>function((!Array&lt;string&gt; | string), ...string)</em></td>
+  <td><em>function((!Array&lt;string&gt; | string), ...string): ?(string | boolean)</em></td>
  </tr>
  <tr></tr>
  <tr>
-  <td>Check if the incoming request contains the "Content-Type" header field, and it contains any of the give mime <code>type</code>s. If there is no request body, <code>null</code> is returned. If there is no content type, <code>false</code> is returned. Otherwise, it returns the first <code>type</code> that matches.
-<em>Examples</em>:
+  <td>
+
+Check if the incoming request contains the "Content-Type" header field, and it contains any of the give mime `type`s. If there is no request body, `null` is returned. If there is no content type, `false` is returned. Otherwise, it returns the first `type` that matches.
+
+_Examples_:
+
 - With Content-Type: text/html; charset=utf-8
-  <code>this.is('html'); // =&gt; 'html'</code>
-  <code>this.is('text/html'); // => 'text/html'</code>
-  <code>this.is('text/*', 'application/json'); // => 'text/html'</code>
+
+    ```js
+    this.is('html'); // => 'html'
+    this.is('text/html'); // => 'text/html'
+    this.is('text/*', 'application/json');
+      // => 'text/html'
+    ```
 - When Content-Type is application/json
-  <code>this.is('json', 'urlencoded'); // => 'json'</code>
-  <code>this.is('application/json'); // => 'application/json'</code>
-  <code>this.is('html', 'application/*'); // => 'application/json'</code>
-  <code>this.is('html'); // => false</code></td>
+
+    ```js
+    this.is('json', 'urlencoded'); // => 'json'
+    this.is('application/json'); // => 'application/json'
+    this.is('html', 'application/*');
+              // => 'application/json'
+    this.is('html'); // => false
+    ```
+  </td>
  </tr>
  <tr>
   <td rowSpan="3" align="center"><strong>querystring*</strong></td>
@@ -398,7 +444,7 @@ The <code>type</code> value may be a single mime type string such as "applicatio
  </tr>
  <tr>
   <td rowSpan="3" align="center"><strong>socket*</strong></td>
-  <td><em><a href="https://nodejs.org/api/net.html#net<em>class</em>net_socket" title="The socket underlying the request.">net.Socket</a></em></td>
+  <td><em><a href="https://nodejs.org/api/net.html#net_class_net_socket" title="The socket underlying the request.">net.Socket</a></em></td>
  </tr>
  <tr></tr>
  <tr>
@@ -446,7 +492,7 @@ The <code>type</code> value may be a single mime type string such as "applicatio
  </tr>
  <tr>
   <td rowSpan="3" align="center"><strong>accept*</strong></td>
-  <td><em><a href="https://github.com/idiocc/accepts/wiki/Accepts#type-<em>goaaccepts" title="The </em>Accepts<em> API."></em>goa.Accepts</a></em></td>
+  <td><em><a href="https://github.com/idiocc/accepts/wiki/Accepts#type-_goaaccepts" title="The _Accepts_ API.">_goa.Accepts</a></em></td>
  </tr>
  <tr></tr>
  <tr>
@@ -505,7 +551,7 @@ Subdomains are the dot-separated parts of the host before the main domain of the
  </tr>
  <tr>
   <td rowSpan="3" align="center"><strong>URL*</strong></td>
-  <td><em>(<a href="https://nodejs.org/api/url.html#url<em>class</em>url" title="Browser-compatible URL class, implemented by following the <code>WHATWG</code> URL Standard.">url.URL</a> | Object)</em></td>
+  <td><em>(<a href="https://nodejs.org/api/url.html#url_class_url" title="Browser-compatible URL class, implemented by following the `WHATWG` URL Standard.">url.URL</a> | Object)</em></td>
  </tr>
  <tr></tr>
  <tr>
