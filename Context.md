@@ -161,11 +161,19 @@ The base _Context_ contains the cookies, error throwing, state and other APIs, a
  </tr>
  <tr></tr>
  <tr>
-  <td>Perform a 302 redirect to <code>url</code>. The string "back" is special-cased to provide Referrer support, when Referrer is not present <code>alt</code> or "/" is used. <em>Examples</em>:
-- <code>this.redirect('back')</code>
-- <code>this.redirect('back', '/index.html')</code>
-- <code>this.redirect('/login')</code>
-- <code>this.redirect('http://google.com')</code></td>
+  <td>
+
+Perform a 302 redirect to `url`. The string "back" is special-cased to provide Referrer support, when Referrer is not present `alt` or "/" is used.
+
+_Examples_:
+
+```js
+this.redirect('back')
+this.redirect('back', '/index.html')
+this.redirect('/login')
+this.redirect('http://google.com')
+```
+  </td>
  </tr>
  <tr>
   <td rowSpan="3" align="center"><strong>remove*</strong></td>
@@ -189,10 +197,18 @@ The base _Context_ contains the cookies, error throwing, state and other APIs, a
  </tr>
  <tr></tr>
  <tr>
-  <td>Set header <code>field</code> to <code>val</code>, or pass an object of header fields. <em>Examples</em>:
-- <code>this.set('Foo', ['bar', 'baz'])</code>
-- <code>this.set('Accept', 'application/json')</code>
-- <code>this.set({ Accept: 'text/plain', 'X-API-Key': 'tobi' })</code>.</td>
+  <td>
+
+Set header `field` to `val`, or pass an object of header fields.
+
+_Examples_:
+
+```js
+this.set('Foo', ['bar', 'baz'])
+this.set('Accept', 'application/json')
+this.set({ Accept: 'text/plain', 'X-API-Key': 'tobi' })
+```
+  </td>
  </tr>
  <tr>
   <td rowSpan="3" align="center"><strong>append*</strong></td>
@@ -200,10 +216,18 @@ The base _Context_ contains the cookies, error throwing, state and other APIs, a
  </tr>
  <tr></tr>
  <tr>
-  <td>Append additional header <code>field</code> with value <code>val</code>. <em>Examples</em>:
-- <code>this.append('Link', ['&lt;http://localhost&gt;', '&lt;http://localhost:3000>'])</code>
-- <code>this.append('Set-Cookie', 'foo=bar; Path=/; HttpOnly')</code>
-- <code>this.append('Warning', '199 Miscellaneous warning')</code></td>
+  <td>
+
+Append additional header `field` with value `val`.
+
+_Examples_:
+
+```js
+this.append('Link', ['<http://localhost>', '<http://localhost:3000>'])
+this.append('Set-Cookie', 'foo=bar; Path=/; HttpOnly')
+this.append('Warning', '199 Miscellaneous warning')
+```
+  </td>
  </tr>
  <tr>
   <td rowSpan="3" align="center"><strong>flushHeaders*</strong></td>
@@ -251,12 +275,20 @@ The base _Context_ contains the cookies, error throwing, state and other APIs, a
  </tr>
  <tr></tr>
  <tr>
-  <td>Return the response mime type void of parameters such as "charset". Set Content-Type response header with <code>type</code> through <code>mime.lookup()</code> when it does not contain a charset. <em>Examples</em>:
-- <code>this.type = '.html'</code>
-- <code>this.type = 'html'</code>
-- <code>this.type = 'json'</code>
-- <code>this.type = 'application/json'</code>
-- <code>this.type = 'png'</code></td>
+  <td>
+
+Return the response mime type void of parameters such as "charset". Set Content-Type response header with `type` through `mime.lookup()` when it does not contain a charset.
+
+_Examples_:
+
+```js
+this.type = '.html'
+this.type = 'html'
+this.type = 'json'
+this.type = 'application/json'
+this.type = 'png'
+```
+  </td>
  </tr>
  <tr>
   <td rowSpan="3" align="center"><strong>lastModified*</strong></td>
@@ -264,9 +296,17 @@ The base _Context_ contains the cookies, error throwing, state and other APIs, a
  </tr>
  <tr></tr>
  <tr>
-  <td>Get the Last-Modified date in Date form, if it exists. Set the Last-Modified date using a string or a Date. <em>Examples</em>:
-- <code>this.response.lastModified = new Date()</code>
-- <code>this.response.lastModified = '2013-09-13'</code></td>
+  <td>
+
+Get the Last-Modified date in Date form, if it exists. Set the Last-Modified date using a string or a Date.
+
+_Examples_:
+
+```js
+this.response.lastModified = new Date()
+this.response.lastModified = '2013-09-13'
+```
+  </td>
  </tr>
  <tr>
   <td rowSpan="3" align="center"><strong>etag*</strong></td>
@@ -274,10 +314,18 @@ The base _Context_ contains the cookies, error throwing, state and other APIs, a
  </tr>
  <tr></tr>
  <tr>
-  <td>Get/Set the ETag of a response. This will normalize the quotes if necessary. <em>Examples</em>:
-- <code>this.response.etag = 'md5hashsum'</code>
-- <code>this.response.etag = '"md5hashsum"'</code>
-- <code>this.response.etag = 'W/"123456789"'</code></td>
+  <td>
+
+Get/Set the ETag of a response. This will normalize the quotes if necessary.
+
+_Examples_:
+
+```js
+this.response.etag = 'md5hashsum'
+this.response.etag = '"md5hashsum"'
+this.response.etag = 'W/"123456789"'
+```
+  </td>
  </tr>
  <tr>
   <td rowSpan="3" align="center"><strong>headerSent*</strong></td>
