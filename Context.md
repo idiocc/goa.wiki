@@ -223,7 +223,8 @@ Append additional header `field` with value `val`.
 _Examples_:
 
 ```js
-this.append('Link', ['<http://localhost>', '<http://localhost:3000>'])
+this.append('Link', ['<http://localhost>',
+                     '<http://localhost:3000>'])
 this.append('Set-Cookie', 'foo=bar; Path=/; HttpOnly')
 this.append('Warning', '199 Miscellaneous warning')
 ```
