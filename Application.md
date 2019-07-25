@@ -11,6 +11,7 @@ app.on('error', (err) => {
  <thead><tr>
   <th>Name</th>
   <th>Type &amp; Description</th>
+  <th>Default</th>
  </tr></thead>
  <tr>
   <td rowSpan="3" align="center">proxy</td>
@@ -23,7 +24,7 @@ app.on('error', (err) => {
  </tr>
  <tr>
   <td rowSpan="3" align="center"><strong>middleware*</strong></td>
-  <td><em>!Array&lt;<a href="#type-<em>goamiddleware" title="The function to handle requests which can be installed with the <code>.use</code> method.">!</em>goa.Middleware</a>&gt;</em></td>
+  <td><em>!Array&lt;<a href="#type-_goamiddleware" title="The function to handle requests which can be installed with the `.use` method.">!_goa.Middleware</a>&gt;</em></td>
   <td rowSpan="3">-</td>
  </tr>
  <tr></tr>
@@ -32,7 +33,7 @@ app.on('error', (err) => {
  </tr>
  <tr>
   <td rowSpan="3" align="center"><strong>context*</strong></td>
-  <td><em><a href="Context#type-<em>goacontext" title="<should be dynamic> The context object.">!</em>goa.Context</a></em></td>
+  <td><em><a href="Context#type-_goacontext" title="<should be dynamic> The context object.">!_goa.Context</a></em></td>
   <td rowSpan="3">-</td>
  </tr>
  <tr></tr>
@@ -41,7 +42,7 @@ app.on('error', (err) => {
  </tr>
  <tr>
   <td rowSpan="3" align="center"><strong>request*</strong></td>
-  <td><em><a href="Request#type-<em>goarequest" title="<should be dynamic> The request object.">!</em>goa.Request</a></em></td>
+  <td><em><a href="Request#type-_goarequest" title="<should be dynamic> The request object.">!_goa.Request</a></em></td>
   <td rowSpan="3">-</td>
  </tr>
  <tr></tr>
@@ -50,7 +51,7 @@ app.on('error', (err) => {
  </tr>
  <tr>
   <td rowSpan="3" align="center"><strong>response*</strong></td>
-  <td><em><a href="Response#type-<em>goaresponse" title="<should be dynamic> The response object.">!</em>goa.Response</a></em></td>
+  <td><em><a href="Response#type-_goaresponse" title="<should be dynamic> The response object.">!_goa.Response</a></em></td>
   <td rowSpan="3">-</td>
  </tr>
  <tr></tr>
@@ -60,7 +61,7 @@ app.on('error', (err) => {
  <tr>
   <td rowSpan="3" align="center">env</td>
   <td><em>string</em></td>
-  <td rowSpan="3">`development`</td>
+  <td rowSpan="3"><code>development</code></td>
  </tr>
  <tr></tr>
  <tr>
@@ -68,7 +69,7 @@ app.on('error', (err) => {
  </tr>
  <tr>
   <td rowSpan="3" align="center">keys</td>
-  <td><em>!(<a href="https://github.com/idiocc/cookies/wiki/Keygrip#type-<em>goakeygrip" title="Keygrip is a tool to encrypt sessions using a set of keys"></em>goa.Keygrip</a> | Array&lt;string&gt;)</em></td>
+  <td><em>!(<a href="https://github.com/idiocc/cookies/wiki/Keygrip#type-_goakeygrip" title="Keygrip is a tool to encrypt sessions using a set of keys">_goa.Keygrip</a> | Array&lt;string&gt;)</em></td>
   <td rowSpan="3">-</td>
  </tr>
  <tr></tr>
@@ -78,7 +79,7 @@ app.on('error', (err) => {
  <tr>
   <td rowSpan="3" align="center">silent</td>
   <td><em>boolean</em></td>
-  <td rowSpan="3">`false`</td>
+  <td rowSpan="3"><code>false</code></td>
  </tr>
  <tr></tr>
  <tr>
@@ -95,7 +96,7 @@ app.on('error', (err) => {
  </tr>
  <tr>
   <td rowSpan="3" align="center"><strong>use*</strong></td>
-  <td><em>function(<a href="#type-<em>goamiddleware" title="The function to handle requests which can be installed with the <code>.use</code> method.">!</em>goa.Middleware</a>): <a href="#type-<em>goaapplication" title="The application interface.">!</em>goa.Application</a></em></td>
+  <td><em>function(<a href="#type-_goamiddleware" title="The function to handle requests which can be installed with the `.use` method.">!_goa.Middleware</a>): <a href="#type-_goaapplication" title="The application interface.">!_goa.Application</a></em></td>
   <td rowSpan="3">-</td>
  </tr>
  <tr></tr>
@@ -104,7 +105,7 @@ app.on('error', (err) => {
  </tr>
  <tr>
   <td rowSpan="3" align="center"><strong>callback*</strong></td>
-  <td><em>function(): function(<a href="https://nodejs.org/api/http.html#http<em>class</em>http<em>incomingmessage" title="The first argument to the 'request' event.">!http.IncomingMessage</a>, <a href="https://nodejs.org/api/http.html#http</em>response_socket" title="The second parameter to the 'request' event.">!http.ServerResponse</a>)</em></td>
+  <td><em>function(): function(<a href="https://nodejs.org/api/http.html#http_class_http_incomingmessage" title="The first argument to the 'request' event.">!http.IncomingMessage</a>, <a href="https://nodejs.org/api/http.html#http_response_socket" title="The second parameter to the 'request' event.">!http.ServerResponse</a>)</em></td>
   <td rowSpan="3">-</td>
  </tr>
  <tr></tr>
@@ -113,7 +114,7 @@ app.on('error', (err) => {
  </tr>
  <tr>
   <td rowSpan="3" align="center"><strong>createContext*</strong></td>
-  <td><em>function(<a href="https://nodejs.org/api/http.html#http<em>class</em>http<em>incomingmessage" title="The first argument to the 'request' event.">!http.IncomingMessage</a>, <a href="https://nodejs.org/api/http.html#http</em>response_socket" title="The second parameter to the 'request' event.">!http.ServerResponse</a>)</em></td>
+  <td><em>function(<a href="https://nodejs.org/api/http.html#http_class_http_incomingmessage" title="The first argument to the 'request' event.">!http.IncomingMessage</a>, <a href="https://nodejs.org/api/http.html#http_response_socket" title="The second parameter to the 'request' event.">!http.ServerResponse</a>)</em></td>
   <td rowSpan="3">-</td>
  </tr>
  <tr></tr>
