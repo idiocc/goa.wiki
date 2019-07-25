@@ -12,8 +12,6 @@ The context is created from the base prototype for each request. It can be used 
 </td></tr>
 </table>
 
-
-
 The total context consists of
 - the _BaseContext_ class,
 - the Request API from the _ContextDelegatedRequest_
@@ -22,81 +20,553 @@ The total context consists of
 This allows to write the delegator classes, which are then extended both by the context, and the request/response objects themselves. This is consistent with how Koa typings were written.
 
 <strong><a name="type-_goacontext">`_goa.Context`</a></strong>: The context object for each request.
-
-|       Name       |                                                                                                Type & Description                                                                                                |
-| ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| __cookies*__     | <em><a href="https://github.com/idiocc/cookies/wiki/Cookies-Class#type-cookies" title="The interface for Cookies: signed and unsigned cookies based on Keygrip.">!_goa.Cookies</a></em><br>The cookies instance. |
-| __respond*__     | <em>boolean</em><br>To bypass Koa's built-in response handling, you may explicitly set `ctx.respond = false;`                                                                                                    |
-| __originalUrl*__ | <em>string</em><br>Get request original URL.                                                                                                                                                                     |
-| __state*__       | <em>Object</em><br>The recommended namespace for passing information through middleware and to your frontend views.                                                                                              |
-| __inspect*__     | <em>function(): ?</em><br>util.inspect() implementation, which just returns the JSON output.                                                                                                                     |
-| __toJSON*__      | <em>function(): ?</em><br>Return JSON representation.                                                                                                                                                            |
-| __assert*__      | <em>function()</em><br>Similar to .throw(), adds assertion.                                                                                                                                                      |
-| __throw*__       | <em>function()</em><br>Throw an error with `msg` and optional `status` defaulting to 500. Note that these are user-level errors, and the message may be exposed to the client.                                   |
-| __onerror*__     | <em>function(!Error): void</em><br>Default error handling.                                                                                                                                                       |
-| __app*__         | <em><a href="Application#type-_goaapplication" title="The application interface.">!_goa.Application</a></em><br>The reference to the application.                                                                |
-| __request*__     | <em><a href="Request#type-_goarequest" title="The request object.">!_goa.Request</a></em><br>The reference to the request instance.                                                                              |
-| __response*__    | <em><a href="Response#type-_goaresponse" title="The response object.">!_goa.Response</a></em><br>The reference to the response instance.                                                                         |
-| __req*__         | <em><a href="https://nodejs.org/api/http.html#http_class_http_incomingmessage" title="The first argument to the 'request' event.">!http.IncomingMessage</a></em><br>The message from the client.                 |
-| __res*__         | <em><a href="https://nodejs.org/api/http.html#http_response_socket" title="The second parameter to the 'request' event.">!http.ServerResponse</a></em><br>The response from the server.                          |
+<table>
+ <thead><tr>
+  <th>Name</th>
+  <th>Type &amp; Description</th>
+ </tr></thead>
+ <tr>
+  <td rowSpan="3" align="center"><strong>cookies*</strong></td>
+  <td><em><a href="https://github.com/idiocc/cookies/wiki/Cookies-Class#type-cookies" title="The interface for Cookies: signed and unsigned cookies based on Keygrip.">!_goa.Cookies</a></em></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>The cookies instance.</td>
+ </tr>
+ <tr>
+  <td rowSpan="3" align="center"><strong>respond*</strong></td>
+  <td><em>boolean</em></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>To bypass Koa's built-in response handling, you may explicitly set <code>ctx.respond = false;</code></td>
+ </tr>
+ <tr>
+  <td rowSpan="3" align="center"><strong>originalUrl*</strong></td>
+  <td><em>string</em></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>Get request original URL.</td>
+ </tr>
+ <tr>
+  <td rowSpan="3" align="center"><strong>state*</strong></td>
+  <td><em>Object</em></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>The recommended namespace for passing information through middleware and to your frontend views.</td>
+ </tr>
+ <tr>
+  <td rowSpan="3" align="center"><strong>inspect*</strong></td>
+  <td><em>function(): ?</em></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>util.inspect() implementation, which just returns the JSON output.</td>
+ </tr>
+ <tr>
+  <td rowSpan="3" align="center"><strong>toJSON*</strong></td>
+  <td><em>function(): ?</em></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>Return JSON representation.</td>
+ </tr>
+ <tr>
+  <td rowSpan="3" align="center"><strong>assert*</strong></td>
+  <td><em>function()</em></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>Similar to .throw(), adds assertion.</td>
+ </tr>
+ <tr>
+  <td rowSpan="3" align="center"><strong>throw*</strong></td>
+  <td><em>function()</em></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>Throw an error with <code>msg</code> and optional <code>status</code> defaulting to 500. Note that these are user-level errors, and the message may be exposed to the client.</td>
+ </tr>
+ <tr>
+  <td rowSpan="3" align="center"><strong>onerror*</strong></td>
+  <td><em>function(!Error): void</em></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>Default error handling.</td>
+ </tr>
+ <tr>
+  <td rowSpan="3" align="center"><strong>app*</strong></td>
+  <td><em><a href="Application#type-<em>goaapplication" title="The application interface.">!</em>goa.Application</a></em></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>The reference to the application.</td>
+ </tr>
+ <tr>
+  <td rowSpan="3" align="center"><strong>request*</strong></td>
+  <td><em><a href="Request#type-<em>goarequest" title="The request object.">!</em>goa.Request</a></em></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>The reference to the request instance.</td>
+ </tr>
+ <tr>
+  <td rowSpan="3" align="center"><strong>response*</strong></td>
+  <td><em><a href="Response#type-<em>goaresponse" title="The response object.">!</em>goa.Response</a></em></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>The reference to the response instance.</td>
+ </tr>
+ <tr>
+  <td rowSpan="3" align="center"><strong>req*</strong></td>
+  <td><em><a href="https://nodejs.org/api/http.html#http<em>class</em>http_incomingmessage" title="The first argument to the 'request' event.">!http.IncomingMessage</a></em></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>The message from the client.</td>
+ </tr>
+ <tr>
+  <td rowSpan="3" align="center"><strong>res*</strong></td>
+  <td><em><a href="https://nodejs.org/api/http.html#http<em>response</em>socket" title="The second parameter to the 'request' event.">!http.ServerResponse</a></em></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>The response from the server.</td>
+ </tr>
+</table>
 
 The base _Context_ contains the cookies, error throwing, state and other APIs, and also allows to access the request and response instances.
 
 <strong><a name="type-_goacontextdelegatedresponse">`_goa.ContextDelegatedResponse`</a></strong>: The response API available via Context.
-
-|       Name        |                                                                                                                                                                                           Type & Description                                                                                                                                                                                           |
-| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| __attachment*__   | <em>function(string, ?): void</em><br>Set Content-Disposition header to "attachment" with optional `filename`.                                                                                                                                                                                                                                                                                         |
-| __redirect*__     | <em>function(string, string=): void</em><br>Perform a 302 redirect to `url`. The string "back" is special-cased to provide Referrer support, when Referrer is not present `alt` or "/" is used. _Examples_:<li>      `this.redirect('back')`</li><li>      `this.redirect('back', '/index.html')`</li><li>      `this.redirect('/login')`</li><li>      `this.redirect('http://google.com')`</li>      |
-| __remove*__       | <em>function(string): void</em><br>Remove header `field`.                                                                                                                                                                                                                                                                                                                                              |
-| __vary*__         | <em>function(string): void</em><br>Vary on `field`.                                                                                                                                                                                                                                                                                                                                                    |
-| __set*__          | <em>function((string \| !Object), (string \| !Array \| number)=): void</em><br>Set header `field` to `val`, or pass an object of header fields. _Examples_:<li>      `this.set('Foo', ['bar', 'baz'])`</li><li>      `this.set('Accept', 'application/json')`</li><li>      `this.set({ Accept: 'text/plain', 'X-API-Key': 'tobi' })`.</li>                                                            |
-| __append*__       | <em>function(string, (string \| !Array)): void</em><br>Append additional header `field` with value `val`. _Examples_:<li>      `this.append('Link', ['<http://localhost>', '<http://localhost:3000>'])`</li><li>      `this.append('Set-Cookie', 'foo=bar; Path=/; HttpOnly')`</li><li>      `this.append('Warning', '199 Miscellaneous warning')`</li>                                                |
-| __flushHeaders*__ | <em>function(): void</em><br>Flush any set headers, and begin the body.                                                                                                                                                                                                                                                                                                                                |
-| __status*__       | <em>number</em><br>Get/set response status code.                                                                                                                                                                                                                                                                                                                                                       |
-| __message*__      | <em>string</em><br>Get/set response status message.                                                                                                                                                                                                                                                                                                                                                    |
-| __body*__         | <em>(string \| !Buffer \| Object \| <a href="https://nodejs.org/api/stream.html#stream" title="Body can be set as a stream to send data to clients.">!stream.Stream</a>)</em><br>Get/set response body.                                                                                                                                                                                                |
-| __length*__       | <em>?number</em><br>Return parsed response `Content-Length` when present. Set `Content-Length` field to `n`.                                                                                                                                                                                                                                                                                           |
-| __type*__         | <em>string</em><br>Return the response mime type void of parameters such as "charset". Set Content-Type response header with `type` through `mime.lookup()` when it does not contain a charset. _Examples_:<li>      `this.type = '.html'`</li><li>      `this.type = 'html'`</li><li>      `this.type = 'json'`</li><li>      `this.type = 'application/json'`</li><li>      `this.type = 'png'`</li> |
-| __lastModified*__ | <em>(string \| Date)</em><br>Get the Last-Modified date in Date form, if it exists. Set the Last-Modified date using a string or a Date. _Examples_:<li>      `this.response.lastModified = new Date()`</li><li>      `this.response.lastModified = '2013-09-13'`</li>                                                                                                                                 |
-| __etag*__         | <em>string</em><br>Get/Set the ETag of a response. This will normalize the quotes if necessary. _Examples_:<li>      `this.response.etag = 'md5hashsum'`</li><li>      `this.response.etag = '"md5hashsum"'`</li><li>      `this.response.etag = 'W/"123456789"'`</li>                                                                                                                                 |
-| __headerSent*__   | <em>boolean</em><br>Check if a header has been written to the socket.                                                                                                                                                                                                                                                                                                                                  |
-| __writable*__     | <em>boolean</em><br>Checks if the request is writable. Tests for the existence of the socket as _Node.JS_ sometimes does not set it.                                                                                                                                                                                                                                                                   |
+<table>
+ <thead><tr>
+  <th>Name</th>
+  <th>Type &amp; Description</th>
+ </tr></thead>
+ <tr>
+  <td rowSpan="3" align="center"><strong>attachment*</strong></td>
+  <td><em>function(string, ?): void</em></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>Set Content-Disposition header to "attachment" with optional <code>filename</code>.</td>
+ </tr>
+ <tr>
+  <td rowSpan="3" align="center"><strong>redirect*</strong></td>
+  <td><em>function(string, string=): void</em></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>Perform a 302 redirect to <code>url</code>. The string "back" is special-cased to provide Referrer support, when Referrer is not present <code>alt</code> or "/" is used. <em>Examples</em>:
+- <code>this.redirect('back')</code>
+- <code>this.redirect('back', '/index.html')</code>
+- <code>this.redirect('/login')</code>
+- <code>this.redirect('http://google.com')</code></td>
+ </tr>
+ <tr>
+  <td rowSpan="3" align="center"><strong>remove*</strong></td>
+  <td><em>function(string): void</em></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>Remove header <code>field</code>.</td>
+ </tr>
+ <tr>
+  <td rowSpan="3" align="center"><strong>vary*</strong></td>
+  <td><em>function(string): void</em></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>Vary on <code>field</code>.</td>
+ </tr>
+ <tr>
+  <td rowSpan="3" align="center"><strong>set*</strong></td>
+  <td><em>function((string | !Object), (string | !Array | number)=): void</em></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>Set header <code>field</code> to <code>val</code>, or pass an object of header fields. <em>Examples</em>:
+- <code>this.set('Foo', ['bar', 'baz'])</code>
+- <code>this.set('Accept', 'application/json')</code>
+- <code>this.set({ Accept: 'text/plain', 'X-API-Key': 'tobi' })</code>.</td>
+ </tr>
+ <tr>
+  <td rowSpan="3" align="center"><strong>append*</strong></td>
+  <td><em>function(string, (string | !Array)): void</em></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>Append additional header <code>field</code> with value <code>val</code>. <em>Examples</em>:
+- <code>this.append('Link', ['&lt;http://localhost&gt;', '&lt;http://localhost:3000>'])</code>
+- <code>this.append('Set-Cookie', 'foo=bar; Path=/; HttpOnly')</code>
+- <code>this.append('Warning', '199 Miscellaneous warning')</code></td>
+ </tr>
+ <tr>
+  <td rowSpan="3" align="center"><strong>flushHeaders*</strong></td>
+  <td><em>function(): void</em></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>Flush any set headers, and begin the body.</td>
+ </tr>
+ <tr>
+  <td rowSpan="3" align="center"><strong>status*</strong></td>
+  <td><em>number</em></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>Get/set response status code.</td>
+ </tr>
+ <tr>
+  <td rowSpan="3" align="center"><strong>message*</strong></td>
+  <td><em>string</em></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>Get/set response status message.</td>
+ </tr>
+ <tr>
+  <td rowSpan="3" align="center"><strong>body*</strong></td>
+  <td><em>(string | !Buffer | Object | <a href="https://nodejs.org/api/stream.html#stream" title="Body can be set as a stream to send data to clients.">!stream.Stream</a>)</em></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>Get/set response body.</td>
+ </tr>
+ <tr>
+  <td rowSpan="3" align="center"><strong>length*</strong></td>
+  <td><em>?number</em></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>Return parsed response <code>Content-Length</code> when present. Set <code>Content-Length</code> field to <code>n</code>.</td>
+ </tr>
+ <tr>
+  <td rowSpan="3" align="center"><strong>type*</strong></td>
+  <td><em>string</em></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>Return the response mime type void of parameters such as "charset". Set Content-Type response header with <code>type</code> through <code>mime.lookup()</code> when it does not contain a charset. <em>Examples</em>:
+- <code>this.type = '.html'</code>
+- <code>this.type = 'html'</code>
+- <code>this.type = 'json'</code>
+- <code>this.type = 'application/json'</code>
+- <code>this.type = 'png'</code></td>
+ </tr>
+ <tr>
+  <td rowSpan="3" align="center"><strong>lastModified*</strong></td>
+  <td><em>(string | Date)</em></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>Get the Last-Modified date in Date form, if it exists. Set the Last-Modified date using a string or a Date. <em>Examples</em>:
+- <code>this.response.lastModified = new Date()</code>
+- <code>this.response.lastModified = '2013-09-13'</code></td>
+ </tr>
+ <tr>
+  <td rowSpan="3" align="center"><strong>etag*</strong></td>
+  <td><em>string</em></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>Get/Set the ETag of a response. This will normalize the quotes if necessary. <em>Examples</em>:
+- <code>this.response.etag = 'md5hashsum'</code>
+- <code>this.response.etag = '"md5hashsum"'</code>
+- <code>this.response.etag = 'W/"123456789"'</code></td>
+ </tr>
+ <tr>
+  <td rowSpan="3" align="center"><strong>headerSent*</strong></td>
+  <td><em>boolean</em></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>Check if a header has been written to the socket.</td>
+ </tr>
+ <tr>
+  <td rowSpan="3" align="center"><strong>writable*</strong></td>
+  <td><em>boolean</em></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>Checks if the request is writable. Tests for the existence of the socket as <em>Node.JS</em> sometimes does not set it.</td>
+ </tr>
+</table>
 
 The methods from the [_Response_](Response.md) API are proxied in the context.
 
 <strong><a name="type-_goacontextdelegatedrequest">`_goa.ContextDelegatedRequest`</a></strong>: The request API available via Context.
-
-|         Name          |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               Type & Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
-| --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| __acceptsLanguages*__ | <em>function((!Array&lt;string&gt; \| string)=, ...string): (string \| !Array&lt;string&gt; \| boolean)</em><br>Return accepted languages or best fit based on `langs`. Given `Accept-Language: en;q=0.8, es, pt` an array sorted by quality is returned: `['es', 'pt', 'en']`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
-| __acceptsEncodings*__ | <em>function((!Array&lt;string&gt; \| string)=, ...string): (string \| !Array&lt;string&gt; \| boolean)</em><br>Return accepted encodings or best fit based on `encodings`. Given `Accept-Encoding: gzip, deflate` an array sorted by quality is returned: `['gzip', 'deflate']`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-| __acceptsCharsets*__  | <em>function((!Array&lt;string&gt; \| string)=, ...string): (string \| !Array&lt;string&gt; \| boolean)</em><br>Return accepted charsets or best fit based on `charsets`. Given `Accept-Charset: utf-8, iso-8859-1;q=0.2, utf-7;q=0.5` an array sorted by quality is returned: `['utf-8', 'utf-7', 'iso-8859-1']`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
-| __accepts*__          | <em>function((!Array&lt;string&gt; \| string)=, ...string): (string \| !Array&lt;string&gt; \| boolean)</em><br>Check if the given `type(s)` is acceptable, returning the best match when true, otherwise `undefined`, in which case you should respond with 406 "Not Acceptable".<br/>      The `type` value may be a single mime type string such as "application/json", the extension name such as "json" or an array `["json", "html", "text/plain"]`. When a list or array is given the _best_ match, if any is returned.<br/>      _Examples_:<li>      [Accept: text/html] `this.accepts('html') => "html"`</li><li>      [Accept: text/*, application/json]</li>        `this.accepts('html') => "html"`<br/>        `this.accepts('text/html') => "text/html"`<br/>        `this.accepts('json', 'text') => "json"`<br/>        `this.accepts('application/json') => "application/json"`<li>      [Accept: text/*, application/json]</li>        `this.accepts('image/png') => undefined`<br/>        `this.accepts('png') => undefined`<li>      [Accept: text/*;q=.5, application/json]</li>        `this.accepts(['html', 'json']) => "json"`<br/>        `this.accepts('html', 'json') => "json"` |
-| __get*__              | <em>function(string): string</em><br>Return request header. The `Referrer` header field is special-cased, both `Referrer` and `Referer` are interchangeable. _Examples_:<li>      `this.get('Content-Type') => "text/plain"`</li><li>      `this.get('content-type') => "text/plain"`</li><li>      `this.get('Something') => undefined`</li>                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| __is*__               | <em>function((!Array&lt;string&gt; \| string), ...string)</em><br>Check if the incoming request contains the "Content-Type" header field, and it contains any of the give mime `type`s. If there is no request body, `null` is returned. If there is no content type, `false` is returned. Otherwise, it returns the first `type` that matches.<br/>      _Examples_:<li>      With Content-Type: text/html; charset=utf-8</li>        `this.is('html'); // => 'html'`<br/>        `this.is('text/html'); // => 'text/html'`<br/>        `this.is('text/*', 'application/json'); // => 'text/html'`<li>      When Content-Type is application/json</li>        `this.is('json', 'urlencoded'); // => 'json'`<br/>        `this.is('application/json'); // => 'application/json'`<br/>        `this.is('html', 'application/*'); // => 'application/json'`<br/>        `this.is('html'); // => false`                                                                                                                                                                                                                                                                                                           |
-| __querystring*__      | <em>string</em><br>Get/Set query string.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| __idempotent*__       | <em>boolean</em><br>Check if the request is idempotent.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
-| __socket*__           | <em><a href="https://nodejs.org/api/net.html#net_class_net_socket" title="The socket underlying the request.">net.Socket</a></em><br>Return the request socket.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
-| __search*__           | <em>string</em><br>Get the search string. Same as the querystring except it includes the leading ?. Set the search string. Same as `response.querystring=` but included for ubiquity.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
-| __method*__           | <em>string</em><br>Get/Set request method.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-| __query*__            | <em>(!Object \| string)</em><br>Get parsed query-string. Set query-string as an object.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
-| __path*__             | <em>string</em><br>Get request pathname. Set pathname, retaining the query-string when present.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
-| __url*__              | <em>string</em><br>Get/Set request URL.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
-| __accept*__           | <em><a href="https://github.com/idiocc/accepts/wiki/Accepts#type-_goaaccepts" title="The _Accepts_ API.">_goa.Accepts</a></em><br>Get accept object. Lazily memoized.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
-| __origin*__           | <em>string</em><br>Get origin of URL.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
-| __href*__             | <em>string</em><br>Get full request URL.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| __subdomains*__       | <em>!Array&lt;string&gt;</em><br>Return subdomains as an array.<br/>      Subdomains are the dot-separated parts of the host before the main domain of the app. By default, the domain of the app is assumed to be the last two parts of the host. This can be changed by setting `app.subdomainOffset`. For example, if the domain is "tobi.ferrets.example.com":<li>      If `app.subdomainOffset` is not set, this.subdomains is `["ferrets", "tobi"]`.</li><li>      If `app.subdomainOffset` is 3, this.subdomains is `["tobi"]`.</li>                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| __protocol*__         | <em>string</em><br>Return the protocol string "http" or "https" when requested with TLS. When the proxy setting is enabled the "X-Forwarded-Proto" header is enabled the "X-Forwarded-Proto" header a reverse proxy that supplies https for you this may be enabled.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| __host*__             | <em>string</em><br>Parse the "Host" header field host and support X-Forwarded-Host when a proxy is enabled.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| __hostname*__         | <em>string</em><br>Parse the "Host" header field hostname and support X-Forwarded-Host when a proxy is enabled.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
-| __URL*__              | <em>(<a href="https://nodejs.org/api/url.html#url_class_url" title="Browser-compatible URL class, implemented by following the `WHATWG` URL Standard.">url.URL</a> \| Object)</em><br>Get WHATWG parsed URL object.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
-| __header*__           | <em>!Object&lt;string, string&gt;</em><br>Return request header.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
-| __headers*__          | <em>!Object&lt;string, string&gt;</em><br>Return request header, alias as `request.header`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| __secure*__           | <em>boolean</em><br>Short-hand for: `this.protocol == 'https'`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
-| __stale*__            | <em>boolean</em><br>Check if the request is stale, aka "Last-Modified" and / or the "ETag" for the resource has changed.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| __fresh*__            | <em>boolean</em><br>Check if the request is fresh, aka Last-Modified and/or the ETag still match.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-| __ips*__              | <em>!Array&lt;string&gt;</em><br>When `app.proxy` is `true`, parse the "X-Forwarded-For" ip address list. For example if the value were "client, proxy1, proxy2" you would receive the array `["client", "proxy1", "proxy2"]` where "proxy2" is the furthest down-stream.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| __ip*__               | <em>string</em><br>Request remote address. Supports X-Forwarded-For when app.proxy is true.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+<table>
+ <thead><tr>
+  <th>Name</th>
+  <th>Type &amp; Description</th>
+ </tr></thead>
+ <tr>
+  <td rowSpan="3" align="center"><strong>acceptsLanguages*</strong></td>
+  <td><em>function((!Array&lt;string&gt; | string)=, ...string): (string | !Array&lt;string&gt; | boolean)</em></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>Return accepted languages or best fit based on <code>langs</code>. Given <code>Accept-Language: en;q=0.8, es, pt</code> an array sorted by quality is returned: <code>['es', 'pt', 'en']</code>.</td>
+ </tr>
+ <tr>
+  <td rowSpan="3" align="center"><strong>acceptsEncodings*</strong></td>
+  <td><em>function((!Array&lt;string&gt; | string)=, ...string): (string | !Array&lt;string&gt; | boolean)</em></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>Return accepted encodings or best fit based on <code>encodings</code>. Given <code>Accept-Encoding: gzip, deflate</code> an array sorted by quality is returned: <code>['gzip', 'deflate']</code>.</td>
+ </tr>
+ <tr>
+  <td rowSpan="3" align="center"><strong>acceptsCharsets*</strong></td>
+  <td><em>function((!Array&lt;string&gt; | string)=, ...string): (string | !Array&lt;string&gt; | boolean)</em></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>Return accepted charsets or best fit based on <code>charsets</code>. Given <code>Accept-Charset: utf-8, iso-8859-1;q=0.2, utf-7;q=0.5</code> an array sorted by quality is returned: <code>['utf-8', 'utf-7', 'iso-8859-1']</code>.</td>
+ </tr>
+ <tr>
+  <td rowSpan="3" align="center"><strong>accepts*</strong></td>
+  <td><em>function((!Array&lt;string&gt; | string)=, ...string): (string | !Array&lt;string&gt; | boolean)</em></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>Check if the given <code>type(s)</code> is acceptable, returning the best match when true, otherwise <code>undefined</code>, in which case you should respond with 406 "Not Acceptable".
+The <code>type</code> value may be a single mime type string such as "application/json", the extension name such as "json" or an array <code>["json", "html", "text/plain"]</code>. When a list or array is given the <em>best</em> match, if any is returned.
+<em>Examples</em>:
+- [Accept: text/html] <code>this.accepts('html') =&gt; "html"</code>
+- [Accept: text/*, application/json]
+  <code>this.accepts('html') => "html"</code>
+  <code>this.accepts('text/html') => "text/html"</code>
+  <code>this.accepts('json', 'text') => "json"</code>
+  <code>this.accepts('application/json') => "application/json"</code>
+- [Accept: text/*, application/json]
+  <code>this.accepts('image/png') => undefined</code>
+  <code>this.accepts('png') => undefined</code>
+- [Accept: text/*;q=.5, application/json]
+  <code>this.accepts(['html', 'json']) => "json"</code>
+  <code>this.accepts('html', 'json') => "json"</code></td>
+ </tr>
+ <tr>
+  <td rowSpan="3" align="center"><strong>get*</strong></td>
+  <td><em>function(string): string</em></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>Return request header. The <code>Referrer</code> header field is special-cased, both <code>Referrer</code> and <code>Referer</code> are interchangeable. <em>Examples</em>:
+- <code>this.get('Content-Type') =&gt; "text/plain"</code>
+- <code>this.get('content-type') => "text/plain"</code>
+- <code>this.get('Something') => undefined</code></td>
+ </tr>
+ <tr>
+  <td rowSpan="3" align="center"><strong>is*</strong></td>
+  <td><em>function((!Array&lt;string&gt; | string), ...string)</em></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>Check if the incoming request contains the "Content-Type" header field, and it contains any of the give mime <code>type</code>s. If there is no request body, <code>null</code> is returned. If there is no content type, <code>false</code> is returned. Otherwise, it returns the first <code>type</code> that matches.
+<em>Examples</em>:
+- With Content-Type: text/html; charset=utf-8
+  <code>this.is('html'); // =&gt; 'html'</code>
+  <code>this.is('text/html'); // => 'text/html'</code>
+  <code>this.is('text/*', 'application/json'); // => 'text/html'</code>
+- When Content-Type is application/json
+  <code>this.is('json', 'urlencoded'); // => 'json'</code>
+  <code>this.is('application/json'); // => 'application/json'</code>
+  <code>this.is('html', 'application/*'); // => 'application/json'</code>
+  <code>this.is('html'); // => false</code></td>
+ </tr>
+ <tr>
+  <td rowSpan="3" align="center"><strong>querystring*</strong></td>
+  <td><em>string</em></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>Get/Set query string.</td>
+ </tr>
+ <tr>
+  <td rowSpan="3" align="center"><strong>idempotent*</strong></td>
+  <td><em>boolean</em></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>Check if the request is idempotent.</td>
+ </tr>
+ <tr>
+  <td rowSpan="3" align="center"><strong>socket*</strong></td>
+  <td><em><a href="https://nodejs.org/api/net.html#net<em>class</em>net_socket" title="The socket underlying the request.">net.Socket</a></em></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>Return the request socket.</td>
+ </tr>
+ <tr>
+  <td rowSpan="3" align="center"><strong>search*</strong></td>
+  <td><em>string</em></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>Get the search string. Same as the querystring except it includes the leading ?. Set the search string. Same as <code>response.querystring=</code> but included for ubiquity.</td>
+ </tr>
+ <tr>
+  <td rowSpan="3" align="center"><strong>method*</strong></td>
+  <td><em>string</em></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>Get/Set request method.</td>
+ </tr>
+ <tr>
+  <td rowSpan="3" align="center"><strong>query*</strong></td>
+  <td><em>(!Object | string)</em></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>Get parsed query-string. Set query-string as an object.</td>
+ </tr>
+ <tr>
+  <td rowSpan="3" align="center"><strong>path*</strong></td>
+  <td><em>string</em></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>Get request pathname. Set pathname, retaining the query-string when present.</td>
+ </tr>
+ <tr>
+  <td rowSpan="3" align="center"><strong>url*</strong></td>
+  <td><em>string</em></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>Get/Set request URL.</td>
+ </tr>
+ <tr>
+  <td rowSpan="3" align="center"><strong>accept*</strong></td>
+  <td><em><a href="https://github.com/idiocc/accepts/wiki/Accepts#type-<em>goaaccepts" title="The </em>Accepts<em> API."></em>goa.Accepts</a></em></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>Get accept object. Lazily memoized.</td>
+ </tr>
+ <tr>
+  <td rowSpan="3" align="center"><strong>origin*</strong></td>
+  <td><em>string</em></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>Get origin of URL.</td>
+ </tr>
+ <tr>
+  <td rowSpan="3" align="center"><strong>href*</strong></td>
+  <td><em>string</em></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>Get full request URL.</td>
+ </tr>
+ <tr>
+  <td rowSpan="3" align="center"><strong>subdomains*</strong></td>
+  <td><em>!Array&lt;string&gt;</em></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>Return subdomains as an array.
+Subdomains are the dot-separated parts of the host before the main domain of the app. By default, the domain of the app is assumed to be the last two parts of the host. This can be changed by setting <code>app.subdomainOffset</code>. For example, if the domain is "tobi.ferrets.example.com":
+- If <code>app.subdomainOffset</code> is not set, this.subdomains is <code>["ferrets", "tobi"]</code>.
+- If <code>app.subdomainOffset</code> is 3, this.subdomains is <code>["tobi"]</code>.</td>
+ </tr>
+ <tr>
+  <td rowSpan="3" align="center"><strong>protocol*</strong></td>
+  <td><em>string</em></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>Return the protocol string "http" or "https" when requested with TLS. When the proxy setting is enabled the "X-Forwarded-Proto" header is enabled the "X-Forwarded-Proto" header a reverse proxy that supplies https for you this may be enabled.</td>
+ </tr>
+ <tr>
+  <td rowSpan="3" align="center"><strong>host*</strong></td>
+  <td><em>string</em></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>Parse the "Host" header field host and support X-Forwarded-Host when a proxy is enabled.</td>
+ </tr>
+ <tr>
+  <td rowSpan="3" align="center"><strong>hostname*</strong></td>
+  <td><em>string</em></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>Parse the "Host" header field hostname and support X-Forwarded-Host when a proxy is enabled.</td>
+ </tr>
+ <tr>
+  <td rowSpan="3" align="center"><strong>URL*</strong></td>
+  <td><em>(<a href="https://nodejs.org/api/url.html#url<em>class</em>url" title="Browser-compatible URL class, implemented by following the <code>WHATWG</code> URL Standard.">url.URL</a> | Object)</em></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>Get WHATWG parsed URL object.</td>
+ </tr>
+ <tr>
+  <td rowSpan="3" align="center"><strong>header*</strong></td>
+  <td><em>!Object&lt;string, string&gt;</em></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>Return request header.</td>
+ </tr>
+ <tr>
+  <td rowSpan="3" align="center"><strong>headers*</strong></td>
+  <td><em>!Object&lt;string, string&gt;</em></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>Return request header, alias as <code>request.header</code>.</td>
+ </tr>
+ <tr>
+  <td rowSpan="3" align="center"><strong>secure*</strong></td>
+  <td><em>boolean</em></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>Short-hand for: <code>this.protocol == 'https'</code>.</td>
+ </tr>
+ <tr>
+  <td rowSpan="3" align="center"><strong>stale*</strong></td>
+  <td><em>boolean</em></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>Check if the request is stale, aka "Last-Modified" and / or the "ETag" for the resource has changed.</td>
+ </tr>
+ <tr>
+  <td rowSpan="3" align="center"><strong>fresh*</strong></td>
+  <td><em>boolean</em></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>Check if the request is fresh, aka Last-Modified and/or the ETag still match.</td>
+ </tr>
+ <tr>
+  <td rowSpan="3" align="center"><strong>ips*</strong></td>
+  <td><em>!Array&lt;string&gt;</em></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>When <code>app.proxy</code> is <code>true</code>, parse the "X-Forwarded-For" ip address list. For example if the value were "client, proxy1, proxy2" you would receive the array <code>["client", "proxy1", "proxy2"]</code> where "proxy2" is the furthest down-stream.</td>
+ </tr>
+ <tr>
+  <td rowSpan="3" align="center"><strong>ip*</strong></td>
+  <td><em>string</em></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>Request remote address. Supports X-Forwarded-For when app.proxy is true.</td>
+ </tr>
+</table>
 
 The methods from the [_Request_](Request.md) API are also available in the context for easier access.
