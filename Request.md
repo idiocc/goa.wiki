@@ -118,14 +118,16 @@ _Examples_:
     ```js
     this.is('html'); // => 'html'
     this.is('text/html'); // => 'text/html'
-    this.is('text/*', 'application/json'); // => 'text/html'
+    this.is('text/*', 'application/json');
+      // => 'text/html'
     ```
 - When Content-Type is application/json
 
     ```js
     this.is('json', 'urlencoded'); // => 'json'
     this.is('application/json'); // => 'application/json'
-    this.is('html', 'application/*'); // => 'application/json'
+    this.is('html', 'application/*');
+              // => 'application/json'
     this.is('html'); // => false
     ```
   </td>
