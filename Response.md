@@ -7,86 +7,6 @@ Similarly to the request, the response API is accessed from `ctx.request`, but s
   <th>Type &amp; Description</th>
  </tr></thead>
  <tr>
-  <td rowSpan="3" align="center"><ins>attachment</ins></td>
-  <td><em>function(string, ?): void</em></td>
- </tr>
- <tr></tr>
- <tr>
-  <td>
-   Set Content-Disposition header to "attachment" with optional <code>filename</code>.
-  </td>
- </tr>
- <tr>
-  <td rowSpan="3" align="center"><ins>redirect</ins></td>
-  <td><em>(arg0: string, arg1?: string) => void</em></td>
- </tr>
- <tr></tr>
- <tr>
-  <td>
-
-Perform a 302 redirect to `url`. The string "back" is special-cased to provide Referrer support, when Referrer is not present `alt` or "/" is used.
-
-_Examples_:
-
-```js
-this.redirect('back')
-this.redirect('back', '/index.html')
-this.redirect('/login')
-this.redirect('http://google.com')
-```
-  </td>
- </tr>
- <tr>
-  <td rowSpan="3" align="center"><ins>remove</ins></td>
-  <td><em>(arg0: string) => void</em></td>
- </tr>
- <tr></tr>
- <tr>
-  <td>
-   Remove header <code>field</code>.
-  </td>
- </tr>
- <tr>
-  <td rowSpan="3" align="center"><ins>vary</ins></td>
-  <td><em>(arg0: string) => void</em></td>
- </tr>
- <tr></tr>
- <tr>
-  <td>
-   Vary on <code>field</code>.
-  </td>
- </tr>
- <tr>
-  <td rowSpan="3" align="center"><ins>append</ins></td>
-  <td><em>(arg0: string, arg1: (string | !Array)) => void</em></td>
- </tr>
- <tr></tr>
- <tr>
-  <td>
-
-Append additional header `field` with value `val`.
-
-_Examples_:
-
-```js
-this.append('Link', ['<http://localhost>',
-                     '<http://localhost:3000>'])
-this.append('Set-Cookie', 'foo=bar; Path=/; HttpOnly')
-this.append('Warning', '199 Miscellaneous warning')
-```
-  </td>
- </tr>
- <tr>
-  <td rowSpan="3" align="center"><ins>flushHeaders</ins></td>
-  <td><em>() => void</em></td>
- </tr>
- <tr></tr>
- <tr>
-  <td>
-   Flush any set headers, and begin the body.
-  </td>
- </tr>
- <tr>
   <td rowSpan="3" align="center"><ins>status</ins></td>
   <td><em>number</em></td>
  </tr>
@@ -205,6 +125,52 @@ this.response.etag = 'W/"123456789"'
   </td>
  </tr>
  <tr>
+  <td rowSpan="3" align="center"><ins>attachment</ins></td>
+  <td><em>(filename: string, options: !_goa.ContentDisposition) => void</em></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>
+   Set Content-Disposition header to "attachment" with optional <code>filename</code>.<br/>
+   <kbd><strong>filename*</strong></kbd> <em><code>string</code></em>: The filename.<br/>
+   <kbd><strong>options*</strong></kbd> <em><code>!_goa.ContentDisposition</code></em>: Options.
+  </td>
+ </tr>
+ <tr>
+  <td rowSpan="3" align="center"><ins>redirect</ins></td>
+  <td><em>(url: string, referrer?: string) => void</em></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>
+
+Perform a 302 redirect to `url`. The string "back" is special-cased to provide Referrer support, when Referrer is not present `alt` or "/" is used.
+
+_Examples_:
+
+```js
+this.redirect('back')
+this.redirect('back', '/index.html')
+this.redirect('/login')
+this.redirect('http://google.com')
+```
+<br/>
+<kbd><strong>url*</strong></kbd> <em>`string`</em>: The URL to redirect to.<br/>
+<kbd>referrer</kbd> <em>`string`</em> (optional): The referrer to set when redirecting.
+  </td>
+ </tr>
+ <tr>
+  <td rowSpan="3" align="center"><ins>remove</ins></td>
+  <td><em>(field: string) => void</em></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>
+   Remove header <code>field</code>.<br/>
+   <kbd><strong>field*</strong></kbd> <em><code>string</code></em>: The name of the header to remove.
+  </td>
+ </tr>
+ <tr>
   <td rowSpan="3" align="center"><ins>set</ins></td>
   <td><em>(field: (string | !Object), val?: (string | !Array | number)) => void</em></td>
  </tr>
@@ -224,6 +190,50 @@ this.set({ Accept: 'text/plain', 'X-API-Key': 'tobi' })
 <br/>
 <kbd><strong>field*</strong></kbd> <em><code>(string \| !Object)</code></em>: The field to set, or an object of header fields.<br/>
 <kbd>val</kbd> <em><code>(string \| !Array \| number)</code></em> (optional): The value to set, when passing a single field.
+  </td>
+ </tr>
+ <tr>
+  <td rowSpan="3" align="center"><ins>vary</ins></td>
+  <td><em>(field: string) => void</em></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>
+   Vary on <code>field</code>.<br/>
+   <kbd><strong>field*</strong></kbd> <em><code>string</code></em>: The name of the header to vary on.
+  </td>
+ </tr>
+ <tr>
+  <td rowSpan="3" align="center"><ins>append</ins></td>
+  <td><em>(field: string, val: (string | !Array)) => void</em></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>
+
+Append additional header `field` with value `val`.
+
+_Examples_:
+
+```js
+this.append('Link', ['<http://localhost>',
+                     '<http://localhost:3000>'])
+this.append('Set-Cookie', 'foo=bar; Path=/; HttpOnly')
+this.append('Warning', '199 Miscellaneous warning')
+```
+<br/>
+<kbd><strong>field*</strong></kbd> <em>`string`</em>: The header name to append values to.<br/>
+<kbd><strong>val*</strong></kbd> <em><code>(string \| !Array)</code></em>: The value or values to append.
+  </td>
+ </tr>
+ <tr>
+  <td rowSpan="3" align="center"><ins>flushHeaders</ins></td>
+  <td><em>() => void</em></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>
+   Flush any set headers, and begin the body.
   </td>
  </tr>
 </table>
