@@ -4,6 +4,8 @@ The context is created from the base prototype for each request. It can be used 
 <tr><th>Table Of Contents</th></tr>
 <tr><td>
 
+<a name="table-of-contents"></a>
+
 * [`_goa.Context`](#type-_goacontext)
 * [`_goa.ContextDelegatedResponse`](#type-_goacontextdelegatedresponse)
 * [`_goa.ContextDelegatedRequest`](#type-_goacontextdelegatedrequest)
@@ -26,116 +28,144 @@ This allows to write the delegator classes, which are then extended both by the 
   <th>Type &amp; Description</th>
  </tr></thead>
  <tr>
-  <td rowSpan="3" align="center"><strong>cookies*</strong></td>
+  <td rowSpan="3" align="center"><ins>cookies</ins></td>
   <td><em><a href="https://github.com/idiocc/cookies/wiki/Cookies#type-cookies" title="The interface for Cookies: signed and unsigned cookies based on Keygrip.">!_goa.Cookies</a></em></td>
  </tr>
  <tr></tr>
  <tr>
-  <td>The cookies instance.</td>
+  <td>
+   The cookies instance.
+  </td>
  </tr>
  <tr>
-  <td rowSpan="3" align="center"><strong>respond*</strong></td>
+  <td rowSpan="3" align="center"><ins>respond</ins></td>
   <td><em>boolean</em></td>
  </tr>
  <tr></tr>
  <tr>
-  <td>To bypass Koa's built-in response handling, you may explicitly set <code>ctx.respond = false;</code></td>
+  <td>
+   To bypass Koa's built-in response handling, you may explicitly set <code>ctx.respond = false;</code>
+  </td>
  </tr>
  <tr>
-  <td rowSpan="3" align="center"><strong>originalUrl*</strong></td>
+  <td rowSpan="3" align="center"><ins>originalUrl</ins></td>
   <td><em>string</em></td>
  </tr>
  <tr></tr>
  <tr>
-  <td>Get request original URL.</td>
+  <td>
+   Get request original URL.
+  </td>
  </tr>
  <tr>
-  <td rowSpan="3" align="center"><strong>state*</strong></td>
+  <td rowSpan="3" align="center"><ins>state</ins></td>
   <td><em>Object</em></td>
  </tr>
  <tr></tr>
  <tr>
-  <td>The recommended namespace for passing information through middleware and to your frontend views.</td>
+  <td>
+   The recommended namespace for passing information through middleware and to your frontend views.
+  </td>
  </tr>
  <tr>
-  <td rowSpan="3" align="center"><strong>inspect*</strong></td>
-  <td><em>function(): ?</em></td>
- </tr>
- <tr></tr>
- <tr>
-  <td>util.inspect() implementation, which just returns the JSON output.</td>
- </tr>
- <tr>
-  <td rowSpan="3" align="center"><strong>toJSON*</strong></td>
-  <td><em>function(): ?</em></td>
+  <td rowSpan="3" align="center"><ins>inspect</ins></td>
+  <td><em>() => ?</em></td>
  </tr>
  <tr></tr>
  <tr>
-  <td>Return JSON representation.</td>
+  <td>
+   util.inspect() implementation, which just returns the JSON output.
+  </td>
  </tr>
  <tr>
-  <td rowSpan="3" align="center"><strong>assert*</strong></td>
-  <td><em>function()</em></td>
- </tr>
- <tr></tr>
- <tr>
-  <td>Similar to .throw(), adds assertion.</td>
- </tr>
- <tr>
-  <td rowSpan="3" align="center"><strong>throw*</strong></td>
-  <td><em>function()</em></td>
+  <td rowSpan="3" align="center"><ins>toJSON</ins></td>
+  <td><em>() => ?</em></td>
  </tr>
  <tr></tr>
  <tr>
-  <td>Throw an error with <code>msg</code> and optional <code>status</code> defaulting to 500. Note that these are user-level errors, and the message may be exposed to the client.</td>
+  <td>
+   Return JSON representation.
+  </td>
  </tr>
  <tr>
-  <td rowSpan="3" align="center"><strong>onerror*</strong></td>
-  <td><em>function(!Error): void</em></td>
+  <td rowSpan="3" align="center"><ins>assert</ins></td>
+  <td><em>() => ?</em></td>
  </tr>
  <tr></tr>
  <tr>
-  <td>Default error handling.</td>
+  <td>
+   Similar to .throw(), adds assertion.
+  </td>
  </tr>
  <tr>
-  <td rowSpan="3" align="center"><strong>app*</strong></td>
+  <td rowSpan="3" align="center"><ins>throw</ins></td>
+  <td><em>() => ?</em></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>
+   Throw an error with <code>msg</code> and optional <code>status</code> defaulting to 500. Note that these are user-level errors, and the message may be exposed to the client.
+  </td>
+ </tr>
+ <tr>
+  <td rowSpan="3" align="center"><ins>onerror</ins></td>
+  <td><em>(arg0: !Error) => void</em></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>
+   Default error handling.
+  </td>
+ </tr>
+ <tr>
+  <td rowSpan="3" align="center"><ins>app</ins></td>
   <td><em><a href="Application#type-_goaapplication" title="The application interface.">!_goa.Application</a></em></td>
  </tr>
  <tr></tr>
  <tr>
-  <td>The reference to the application.</td>
+  <td>
+   The reference to the application.
+  </td>
  </tr>
  <tr>
-  <td rowSpan="3" align="center"><strong>request*</strong></td>
+  <td rowSpan="3" align="center"><ins>request</ins></td>
   <td><em><a href="Request#type-_goarequest" title="The request object.">!_goa.Request</a></em></td>
  </tr>
  <tr></tr>
  <tr>
-  <td>The reference to the request instance.</td>
+  <td>
+   The reference to the request instance.
+  </td>
  </tr>
  <tr>
-  <td rowSpan="3" align="center"><strong>response*</strong></td>
+  <td rowSpan="3" align="center"><ins>response</ins></td>
   <td><em><a href="Response#type-_goaresponse" title="The response object.">!_goa.Response</a></em></td>
  </tr>
  <tr></tr>
  <tr>
-  <td>The reference to the response instance.</td>
+  <td>
+   The reference to the response instance.
+  </td>
  </tr>
  <tr>
-  <td rowSpan="3" align="center"><strong>req*</strong></td>
-  <td><em><a href="https://nodejs.org/api/http.html#http_class_http_incomingmessage" title="The first argument to the &quot;request&quot; event.">!http.IncomingMessage</a></em></td>
- </tr>
- <tr></tr>
- <tr>
-  <td>The message from the client.</td>
- </tr>
- <tr>
-  <td rowSpan="3" align="center"><strong>res*</strong></td>
-  <td><em><a href="https://nodejs.org/api/http.html#http_class_http_serverresponse" title="The second parameter to the &quot;request&quot; event.">!http.ServerResponse</a></em></td>
+  <td rowSpan="3" align="center"><ins>req</ins></td>
+  <td><em><a href="https://nodejs.org/api/http.html#http_class_http_incomingmessage" title="A readable stream that receives data from the client in chunks. The first argument of the http.Server.on(&quot;request&quot;) event.">!http.IncomingMessage</a></em></td>
  </tr>
  <tr></tr>
  <tr>
-  <td>The response from the server.</td>
+  <td>
+   The message from the client.
+  </td>
+ </tr>
+ <tr>
+  <td rowSpan="3" align="center"><ins>res</ins></td>
+  <td><em><a href="https://nodejs.org/api/http.html#http_class_http_serverresponse" title="A writable stream that communicates data to the client. The second argument of the http.Server.on(&quot;request&quot;) event.">!http.ServerResponse</a></em></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>
+   The response from the server.
+  </td>
  </tr>
 </table>
 
@@ -148,16 +178,18 @@ The base _Context_ contains the cookies, error throwing, state and other APIs, a
   <th>Type &amp; Description</th>
  </tr></thead>
  <tr>
-  <td rowSpan="3" align="center"><strong>attachment*</strong></td>
+  <td rowSpan="3" align="center"><ins>attachment</ins></td>
   <td><em>function(string, ?): void</em></td>
  </tr>
  <tr></tr>
  <tr>
-  <td>Set Content-Disposition header to "attachment" with optional <code>filename</code>.</td>
+  <td>
+   Set Content-Disposition header to "attachment" with optional <code>filename</code>.
+  </td>
  </tr>
  <tr>
-  <td rowSpan="3" align="center"><strong>redirect*</strong></td>
-  <td><em>function(string, string=): void</em></td>
+  <td rowSpan="3" align="center"><ins>redirect</ins></td>
+  <td><em>(arg0: string, arg1?: string) => void</em></td>
  </tr>
  <tr></tr>
  <tr>
@@ -176,16 +208,18 @@ this.redirect('http://google.com')
   </td>
  </tr>
  <tr>
-  <td rowSpan="3" align="center"><strong>remove*</strong></td>
-  <td><em>function(string): void</em></td>
+  <td rowSpan="3" align="center"><ins>remove</ins></td>
+  <td><em>(arg0: string) => void</em></td>
  </tr>
  <tr></tr>
  <tr>
-  <td>Remove header <code>field</code>.</td>
+  <td>
+   Remove header <code>field</code>.
+  </td>
  </tr>
  <tr>
-  <td rowSpan="3" align="center"><strong>set*</strong></td>
-  <td><em>function((string | !Object), (string | !Array | number)=): void</em></td>
+  <td rowSpan="3" align="center"><ins>set</ins></td>
+  <td><em>(arg0: (string | !Object), arg1?: (string | !Array | number)) => void</em></td>
  </tr>
  <tr></tr>
  <tr>
@@ -203,16 +237,18 @@ this.set({ Accept: 'text/plain', 'X-API-Key': 'tobi' })
   </td>
  </tr>
  <tr>
-  <td rowSpan="3" align="center"><strong>vary*</strong></td>
-  <td><em>function(string): void</em></td>
+  <td rowSpan="3" align="center"><ins>vary</ins></td>
+  <td><em>(arg0: string) => void</em></td>
  </tr>
  <tr></tr>
  <tr>
-  <td>Vary on <code>field</code>.</td>
+  <td>
+   Vary on <code>field</code>.
+  </td>
  </tr>
  <tr>
-  <td rowSpan="3" align="center"><strong>append*</strong></td>
-  <td><em>function(string, (string | !Array)): void</em></td>
+  <td rowSpan="3" align="center"><ins>append</ins></td>
+  <td><em>(arg0: string, arg1: (string | !Array)) => void</em></td>
  </tr>
  <tr></tr>
  <tr>
@@ -231,47 +267,57 @@ this.append('Warning', '199 Miscellaneous warning')
   </td>
  </tr>
  <tr>
-  <td rowSpan="3" align="center"><strong>flushHeaders*</strong></td>
-  <td><em>function(): void</em></td>
+  <td rowSpan="3" align="center"><ins>flushHeaders</ins></td>
+  <td><em>() => void</em></td>
  </tr>
  <tr></tr>
  <tr>
-  <td>Flush any set headers, and begin the body.</td>
+  <td>
+   Flush any set headers, and begin the body.
+  </td>
  </tr>
  <tr>
-  <td rowSpan="3" align="center"><strong>status*</strong></td>
+  <td rowSpan="3" align="center"><ins>status</ins></td>
   <td><em>number</em></td>
  </tr>
  <tr></tr>
  <tr>
-  <td>Get/set response status code.</td>
+  <td>
+   Get/set response status code.
+  </td>
  </tr>
  <tr>
-  <td rowSpan="3" align="center"><strong>message*</strong></td>
+  <td rowSpan="3" align="center"><ins>message</ins></td>
   <td><em>string</em></td>
  </tr>
  <tr></tr>
  <tr>
-  <td>Get/set response status message.</td>
+  <td>
+   Get/set response status message.
+  </td>
  </tr>
  <tr>
-  <td rowSpan="3" align="center"><strong>body*</strong></td>
+  <td rowSpan="3" align="center"><ins>body</ins></td>
   <td><em>(string | !Buffer | Object | <a href="https://nodejs.org/api/stream.html#stream" title="Body can be set as a stream to send data to clients.">!stream.Stream</a>)</em></td>
  </tr>
  <tr></tr>
  <tr>
-  <td>Get/set response body.</td>
+  <td>
+   Get/set response body.
+  </td>
  </tr>
  <tr>
-  <td rowSpan="3" align="center"><strong>length*</strong></td>
+  <td rowSpan="3" align="center"><ins>length</ins></td>
   <td><em>?number</em></td>
  </tr>
  <tr></tr>
  <tr>
-  <td>Return parsed response <code>Content-Length</code> when present. Set <code>Content-Length</code> field to <code>n</code>.</td>
+  <td>
+   Return parsed response <code>Content-Length</code> when present. Set <code>Content-Length</code> field to <code>n</code>.
+  </td>
  </tr>
  <tr>
-  <td rowSpan="3" align="center"><strong>type*</strong></td>
+  <td rowSpan="3" align="center"><ins>type</ins></td>
   <td><em>string</em></td>
  </tr>
  <tr></tr>
@@ -292,15 +338,17 @@ this.type = 'png'
   </td>
  </tr>
  <tr>
-  <td rowSpan="3" align="center"><strong>writable*</strong></td>
+  <td rowSpan="3" align="center"><ins>writable</ins></td>
   <td><em>boolean</em></td>
  </tr>
  <tr></tr>
  <tr>
-  <td>Checks if the request is writable. Tests for the existence of the socket as <em>Node.JS</em> sometimes does not set it.</td>
+  <td>
+   Checks if the request is writable. Tests for the existence of the socket as <em>Node.JS</em> sometimes does not set it.
+  </td>
  </tr>
  <tr>
-  <td rowSpan="3" align="center"><strong>lastModified*</strong></td>
+  <td rowSpan="3" align="center"><ins>lastModified</ins></td>
   <td><em>(string | Date)</em></td>
  </tr>
  <tr></tr>
@@ -318,15 +366,17 @@ this.response.lastModified = '2013-09-13'
   </td>
  </tr>
  <tr>
-  <td rowSpan="3" align="center"><strong>headerSent*</strong></td>
+  <td rowSpan="3" align="center"><ins>headerSent</ins></td>
   <td><em>boolean</em></td>
  </tr>
  <tr></tr>
  <tr>
-  <td>Check if a header has been written to the socket.</td>
+  <td>
+   Check if a header has been written to the socket.
+  </td>
  </tr>
  <tr>
-  <td rowSpan="3" align="center"><strong>etag*</strong></td>
+  <td rowSpan="3" align="center"><ins>etag</ins></td>
   <td><em>string</em></td>
  </tr>
  <tr></tr>
@@ -355,32 +405,38 @@ The methods from the [_Response_](Response.md) API are proxied in the context.
   <th>Type &amp; Description</th>
  </tr></thead>
  <tr>
-  <td rowSpan="3" align="center"><strong>acceptsLanguages*</strong></td>
-  <td><em>function((!Array&lt;string&gt; | string)=, ...string): (string | !Array&lt;string&gt; | boolean)</em></td>
+  <td rowSpan="3" align="center"><ins>acceptsLanguages</ins></td>
+  <td><em>(arg0?: (!Array&lt;string&gt; | string), ...args: string[]) => (string | !Array&lt;string&gt; | boolean)</em></td>
  </tr>
  <tr></tr>
  <tr>
-  <td>Return accepted languages or best fit based on <code>langs</code>. Given <code>Accept-Language: en;q=0.8, es, pt</code> an array sorted by quality is returned: <code>['es', 'pt', 'en']</code>.</td>
+  <td>
+   Return accepted languages or best fit based on <code>langs</code>. Given <code>Accept-Language: en;q=0.8, es, pt</code> an array sorted by quality is returned: <code>['es', 'pt', 'en']</code>.
+  </td>
  </tr>
  <tr>
-  <td rowSpan="3" align="center"><strong>acceptsEncodings*</strong></td>
-  <td><em>function((!Array&lt;string&gt; | string)=, ...string): (string | !Array&lt;string&gt; | boolean)</em></td>
- </tr>
- <tr></tr>
- <tr>
-  <td>Return accepted encodings or best fit based on <code>encodings</code>. Given <code>Accept-Encoding: gzip, deflate</code> an array sorted by quality is returned: <code>['gzip', 'deflate']</code>.</td>
- </tr>
- <tr>
-  <td rowSpan="3" align="center"><strong>acceptsCharsets*</strong></td>
-  <td><em>function((!Array&lt;string&gt; | string)=, ...string): (string | !Array&lt;string&gt; | boolean)</em></td>
+  <td rowSpan="3" align="center"><ins>acceptsEncodings</ins></td>
+  <td><em>(arg0?: (!Array&lt;string&gt; | string), ...args: string[]) => (string | !Array&lt;string&gt; | boolean)</em></td>
  </tr>
  <tr></tr>
  <tr>
-  <td>Return accepted charsets or best fit based on <code>charsets</code>. Given <code>Accept-Charset: utf-8, iso-8859-1;q=0.2, utf-7;q=0.5</code> an array sorted by quality is returned: <code>['utf-8', 'utf-7', 'iso-8859-1']</code>.</td>
+  <td>
+   Return accepted encodings or best fit based on <code>encodings</code>. Given <code>Accept-Encoding: gzip, deflate</code> an array sorted by quality is returned: <code>['gzip', 'deflate']</code>.
+  </td>
  </tr>
  <tr>
-  <td rowSpan="3" align="center"><strong>accepts*</strong></td>
-  <td><em>function((!Array&lt;string&gt; | string)=, ...string): (string | !Array&lt;string&gt; | boolean)</em></td>
+  <td rowSpan="3" align="center"><ins>acceptsCharsets</ins></td>
+  <td><em>(arg0?: (!Array&lt;string&gt; | string), ...args: string[]) => (string | !Array&lt;string&gt; | boolean)</em></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>
+   Return accepted charsets or best fit based on <code>charsets</code>. Given <code>Accept-Charset: utf-8, iso-8859-1;q=0.2, utf-7;q=0.5</code> an array sorted by quality is returned: <code>['utf-8', 'utf-7', 'iso-8859-1']</code>.
+  </td>
+ </tr>
+ <tr>
+  <td rowSpan="3" align="center"><ins>accepts</ins></td>
+  <td><em>(arg0?: (!Array&lt;string&gt; | string), ...args: string[]) => (string | !Array&lt;string&gt; | boolean)</em></td>
  </tr>
  <tr></tr>
  <tr>
@@ -426,8 +482,8 @@ _Examples_:
   </td>
  </tr>
  <tr>
-  <td rowSpan="3" align="center"><strong>get*</strong></td>
-  <td><em>function(string): string</em></td>
+  <td rowSpan="3" align="center"><ins>get</ins></td>
+  <td><em>(arg0: string) => string</em></td>
  </tr>
  <tr></tr>
  <tr>
@@ -445,8 +501,8 @@ this.get('Something') => undefined
   </td>
  </tr>
  <tr>
-  <td rowSpan="3" align="center"><strong>is*</strong></td>
-  <td><em>function((!Array&lt;string&gt; | string), ...string): ?(string | boolean)</em></td>
+  <td rowSpan="3" align="center"><ins>is</ins></td>
+  <td><em>(arg0: (!Array&lt;string&gt; | string), ...args: string[]) => ?</em></td>
  </tr>
  <tr></tr>
  <tr>
@@ -476,191 +532,237 @@ _Examples_:
   </td>
  </tr>
  <tr>
-  <td rowSpan="3" align="center"><strong>querystring*</strong></td>
+  <td rowSpan="3" align="center"><ins>querystring</ins></td>
   <td><em>string</em></td>
  </tr>
  <tr></tr>
  <tr>
-  <td>Get/Set query string.</td>
+  <td>
+   Get/Set query string.
+  </td>
  </tr>
  <tr>
-  <td rowSpan="3" align="center"><strong>idempotent*</strong></td>
+  <td rowSpan="3" align="center"><ins>idempotent</ins></td>
   <td><em>boolean</em></td>
  </tr>
  <tr></tr>
  <tr>
-  <td>Check if the request is idempotent.</td>
+  <td>
+   Check if the request is idempotent.
+  </td>
  </tr>
  <tr>
-  <td rowSpan="3" align="center"><strong>socket*</strong></td>
+  <td rowSpan="3" align="center"><ins>socket</ins></td>
   <td><em><a href="https://nodejs.org/api/net.html#net_class_net_socket" title="The socket underlying the request.">net.Socket</a></em></td>
  </tr>
  <tr></tr>
  <tr>
-  <td>Return the request socket.</td>
+  <td>
+   Return the request socket.
+  </td>
  </tr>
  <tr>
-  <td rowSpan="3" align="center"><strong>search*</strong></td>
+  <td rowSpan="3" align="center"><ins>search</ins></td>
   <td><em>string</em></td>
  </tr>
  <tr></tr>
  <tr>
-  <td>Get the search string. Same as the querystring except it includes the leading ?. Set the search string. Same as <code>response.querystring=</code> but included for ubiquity.</td>
+  <td>
+   Get the search string. Same as the querystring except it includes the leading ?. Set the search string. Same as <code>response.querystring=</code> but included for ubiquity.
+  </td>
  </tr>
  <tr>
-  <td rowSpan="3" align="center"><strong>method*</strong></td>
+  <td rowSpan="3" align="center"><ins>method</ins></td>
   <td><em>string</em></td>
  </tr>
  <tr></tr>
  <tr>
-  <td>Get/Set request method.</td>
+  <td>
+   Get/Set request method.
+  </td>
  </tr>
  <tr>
-  <td rowSpan="3" align="center"><strong>query*</strong></td>
+  <td rowSpan="3" align="center"><ins>query</ins></td>
   <td><em>(!Object | string)</em></td>
  </tr>
  <tr></tr>
  <tr>
-  <td>Get parsed query-string. Set query-string as an object.</td>
+  <td>
+   Get parsed query-string. Set query-string as an object.
+  </td>
  </tr>
  <tr>
-  <td rowSpan="3" align="center"><strong>path*</strong></td>
+  <td rowSpan="3" align="center"><ins>path</ins></td>
   <td><em>string</em></td>
  </tr>
  <tr></tr>
  <tr>
-  <td>Get request pathname. Set pathname, retaining the query-string when present.</td>
+  <td>
+   Get request pathname. Set pathname, retaining the query-string when present.
+  </td>
  </tr>
  <tr>
-  <td rowSpan="3" align="center"><strong>url*</strong></td>
+  <td rowSpan="3" align="center"><ins>url</ins></td>
   <td><em>string</em></td>
  </tr>
  <tr></tr>
  <tr>
-  <td>Get/Set request URL.</td>
+  <td>
+   Get/Set request URL.
+  </td>
  </tr>
  <tr>
-  <td rowSpan="3" align="center"><strong>accept*</strong></td>
+  <td rowSpan="3" align="center"><ins>accept</ins></td>
   <td><em><a href="https://github.com/idiocc/accepts/wiki/Accepts#type-_goaaccepts" title="The _Accepts_ API.">_goa.Accepts</a></em></td>
  </tr>
  <tr></tr>
  <tr>
-  <td>Get accept object. Lazily memoized.</td>
+  <td>
+   Get accept object. Lazily memoized.
+  </td>
  </tr>
  <tr>
-  <td rowSpan="3" align="center"><strong>origin*</strong></td>
+  <td rowSpan="3" align="center"><ins>origin</ins></td>
   <td><em>string</em></td>
  </tr>
  <tr></tr>
  <tr>
-  <td>Get origin of URL.</td>
+  <td>
+   Get origin of URL.
+  </td>
  </tr>
  <tr>
-  <td rowSpan="3" align="center"><strong>href*</strong></td>
+  <td rowSpan="3" align="center"><ins>href</ins></td>
   <td><em>string</em></td>
  </tr>
  <tr></tr>
  <tr>
-  <td>Get full request URL.</td>
+  <td>
+   Get full request URL.
+  </td>
  </tr>
  <tr>
-  <td rowSpan="3" align="center"><strong>subdomains*</strong></td>
+  <td rowSpan="3" align="center"><ins>subdomains</ins></td>
   <td><em>!Array&lt;string&gt;</em></td>
  </tr>
  <tr></tr>
  <tr>
-  <td>Return subdomains as an array.
-Subdomains are the dot-separated parts of the host before the main domain of the app. By default, the domain of the app is assumed to be the last two parts of the host. This can be changed by setting <code>app.subdomainOffset</code>. For example, if the domain is "tobi.ferrets.example.com":
-<li>If <code>app.subdomainOffset</code> is not set, this.subdomains is <code>["ferrets", "tobi"]</code>.</li>
-<li>If <code>app.subdomainOffset</code> is 3, this.subdomains is <code>["tobi"]</code>.</li></td>
+  <td>
+   Return subdomains as an array.
+   Subdomains are the dot-separated parts of the host before the main domain of the app. By default, the domain of the app is assumed to be the last two parts of the host. This can be changed by setting <code>app.subdomainOffset</code>. For example, if the domain is "tobi.ferrets.example.com":
+   <li>If <code>app.subdomainOffset</code> is not set, this.subdomains is <code>["ferrets", "tobi"]</code>.</li>
+   <li>If <code>app.subdomainOffset</code> is 3, this.subdomains is <code>["tobi"]</code>.</li>
+  </td>
  </tr>
  <tr>
-  <td rowSpan="3" align="center"><strong>protocol*</strong></td>
+  <td rowSpan="3" align="center"><ins>protocol</ins></td>
   <td><em>string</em></td>
  </tr>
  <tr></tr>
  <tr>
-  <td>Return the protocol string "http" or "https" when requested with TLS. When the proxy setting is enabled the "X-Forwarded-Proto" header is enabled the "X-Forwarded-Proto" header a reverse proxy that supplies https for you this may be enabled.</td>
+  <td>
+   Return the protocol string "http" or "https" when requested with TLS. When the proxy setting is enabled the "X-Forwarded-Proto" header is enabled the "X-Forwarded-Proto" header a reverse proxy that supplies https for you this may be enabled.
+  </td>
  </tr>
  <tr>
-  <td rowSpan="3" align="center"><strong>host*</strong></td>
+  <td rowSpan="3" align="center"><ins>host</ins></td>
   <td><em>string</em></td>
  </tr>
  <tr></tr>
  <tr>
-  <td>Parse the "Host" header field host and support X-Forwarded-Host when a proxy is enabled.</td>
+  <td>
+   Parse the "Host" header field host and support X-Forwarded-Host when a proxy is enabled.
+  </td>
  </tr>
  <tr>
-  <td rowSpan="3" align="center"><strong>hostname*</strong></td>
+  <td rowSpan="3" align="center"><ins>hostname</ins></td>
   <td><em>string</em></td>
  </tr>
  <tr></tr>
  <tr>
-  <td>Parse the "Host" header field hostname and support X-Forwarded-Host when a proxy is enabled.</td>
+  <td>
+   Parse the "Host" header field hostname and support X-Forwarded-Host when a proxy is enabled.
+  </td>
  </tr>
  <tr>
-  <td rowSpan="3" align="center"><strong>URL*</strong></td>
+  <td rowSpan="3" align="center"><ins>URL</ins></td>
   <td><em>(<a href="https://nodejs.org/api/url.html#url_class_url" title="Browser-compatible URL class, implemented by following the `WHATWG` URL Standard.">url.URL</a> | Object)</em></td>
  </tr>
  <tr></tr>
  <tr>
-  <td>Get WHATWG parsed URL object.</td>
+  <td>
+   Get WHATWG parsed URL object.
+  </td>
  </tr>
  <tr>
-  <td rowSpan="3" align="center"><strong>header*</strong></td>
+  <td rowSpan="3" align="center"><ins>header</ins></td>
   <td><em>!Object&lt;string, string&gt;</em></td>
  </tr>
  <tr></tr>
  <tr>
-  <td>Return request header.</td>
+  <td>
+   Return request header.
+  </td>
  </tr>
  <tr>
-  <td rowSpan="3" align="center"><strong>headers*</strong></td>
+  <td rowSpan="3" align="center"><ins>headers</ins></td>
   <td><em>!Object&lt;string, string&gt;</em></td>
  </tr>
  <tr></tr>
  <tr>
-  <td>Return request header, alias as <code>request.header</code>.</td>
+  <td>
+   Return request header, alias as <code>request.header</code>.
+  </td>
  </tr>
  <tr>
-  <td rowSpan="3" align="center"><strong>secure*</strong></td>
+  <td rowSpan="3" align="center"><ins>secure</ins></td>
   <td><em>boolean</em></td>
  </tr>
  <tr></tr>
  <tr>
-  <td>Short-hand for: <code>this.protocol == 'https'</code>.</td>
+  <td>
+   Short-hand for: <code>this.protocol == 'https'</code>.
+  </td>
  </tr>
  <tr>
-  <td rowSpan="3" align="center"><strong>stale*</strong></td>
+  <td rowSpan="3" align="center"><ins>stale</ins></td>
   <td><em>boolean</em></td>
  </tr>
  <tr></tr>
  <tr>
-  <td>Check if the request is stale, aka "Last-Modified" and / or the "ETag" for the resource has changed.</td>
+  <td>
+   Check if the request is stale, aka "Last-Modified" and / or the "ETag" for the resource has changed.
+  </td>
  </tr>
  <tr>
-  <td rowSpan="3" align="center"><strong>fresh*</strong></td>
+  <td rowSpan="3" align="center"><ins>fresh</ins></td>
   <td><em>boolean</em></td>
  </tr>
  <tr></tr>
  <tr>
-  <td>Check if the request is fresh, aka Last-Modified and/or the ETag still match.</td>
+  <td>
+   Check if the request is fresh, aka Last-Modified and/or the ETag still match.
+  </td>
  </tr>
  <tr>
-  <td rowSpan="3" align="center"><strong>ips*</strong></td>
+  <td rowSpan="3" align="center"><ins>ips</ins></td>
   <td><em>!Array&lt;string&gt;</em></td>
  </tr>
  <tr></tr>
  <tr>
-  <td>When <code>app.proxy</code> is <code>true</code>, parse the "X-Forwarded-For" ip address list. For example if the value were "client, proxy1, proxy2" you would receive the array <code>["client", "proxy1", "proxy2"]</code> where "proxy2" is the furthest down-stream.</td>
+  <td>
+   When <code>app.proxy</code> is <code>true</code>, parse the "X-Forwarded-For" ip address list. For example if the value were "client, proxy1, proxy2" you would receive the array <code>["client", "proxy1", "proxy2"]</code> where "proxy2" is the furthest down-stream.
+  </td>
  </tr>
  <tr>
-  <td rowSpan="3" align="center"><strong>ip*</strong></td>
+  <td rowSpan="3" align="center"><ins>ip</ins></td>
   <td><em>string</em></td>
  </tr>
  <tr></tr>
  <tr>
-  <td>Request remote address. Supports X-Forwarded-For when app.proxy is true.</td>
+  <td>
+   Request remote address. Supports X-Forwarded-For when app.proxy is true.
+  </td>
  </tr>
 </table>
 

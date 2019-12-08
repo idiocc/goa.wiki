@@ -7,16 +7,18 @@ Similarly to the request, the response API is accessed from `ctx.request`, but s
   <th>Type &amp; Description</th>
  </tr></thead>
  <tr>
-  <td rowSpan="3" align="center"><strong>attachment*</strong></td>
+  <td rowSpan="3" align="center"><ins>attachment</ins></td>
   <td><em>function(string, ?): void</em></td>
  </tr>
  <tr></tr>
  <tr>
-  <td>Set Content-Disposition header to "attachment" with optional <code>filename</code>.</td>
+  <td>
+   Set Content-Disposition header to "attachment" with optional <code>filename</code>.
+  </td>
  </tr>
  <tr>
-  <td rowSpan="3" align="center"><strong>redirect*</strong></td>
-  <td><em>function(string, string=): void</em></td>
+  <td rowSpan="3" align="center"><ins>redirect</ins></td>
+  <td><em>(arg0: string, arg1?: string) => void</em></td>
  </tr>
  <tr></tr>
  <tr>
@@ -35,16 +37,18 @@ this.redirect('http://google.com')
   </td>
  </tr>
  <tr>
-  <td rowSpan="3" align="center"><strong>remove*</strong></td>
-  <td><em>function(string): void</em></td>
+  <td rowSpan="3" align="center"><ins>remove</ins></td>
+  <td><em>(arg0: string) => void</em></td>
  </tr>
  <tr></tr>
  <tr>
-  <td>Remove header <code>field</code>.</td>
+  <td>
+   Remove header <code>field</code>.
+  </td>
  </tr>
  <tr>
-  <td rowSpan="3" align="center"><strong>set*</strong></td>
-  <td><em>function((string | !Object), (string | !Array | number)=): void</em></td>
+  <td rowSpan="3" align="center"><ins>set</ins></td>
+  <td><em>(arg0: (string | !Object), arg1?: (string | !Array | number)) => void</em></td>
  </tr>
  <tr></tr>
  <tr>
@@ -62,16 +66,18 @@ this.set({ Accept: 'text/plain', 'X-API-Key': 'tobi' })
   </td>
  </tr>
  <tr>
-  <td rowSpan="3" align="center"><strong>vary*</strong></td>
-  <td><em>function(string): void</em></td>
+  <td rowSpan="3" align="center"><ins>vary</ins></td>
+  <td><em>(arg0: string) => void</em></td>
  </tr>
  <tr></tr>
  <tr>
-  <td>Vary on <code>field</code>.</td>
+  <td>
+   Vary on <code>field</code>.
+  </td>
  </tr>
  <tr>
-  <td rowSpan="3" align="center"><strong>append*</strong></td>
-  <td><em>function(string, (string | !Array)): void</em></td>
+  <td rowSpan="3" align="center"><ins>append</ins></td>
+  <td><em>(arg0: string, arg1: (string | !Array)) => void</em></td>
  </tr>
  <tr></tr>
  <tr>
@@ -90,47 +96,57 @@ this.append('Warning', '199 Miscellaneous warning')
   </td>
  </tr>
  <tr>
-  <td rowSpan="3" align="center"><strong>flushHeaders*</strong></td>
-  <td><em>function(): void</em></td>
+  <td rowSpan="3" align="center"><ins>flushHeaders</ins></td>
+  <td><em>() => void</em></td>
  </tr>
  <tr></tr>
  <tr>
-  <td>Flush any set headers, and begin the body.</td>
+  <td>
+   Flush any set headers, and begin the body.
+  </td>
  </tr>
  <tr>
-  <td rowSpan="3" align="center"><strong>status*</strong></td>
+  <td rowSpan="3" align="center"><ins>status</ins></td>
   <td><em>number</em></td>
  </tr>
  <tr></tr>
  <tr>
-  <td>Get/set response status code.</td>
+  <td>
+   Get/set response status code.
+  </td>
  </tr>
  <tr>
-  <td rowSpan="3" align="center"><strong>message*</strong></td>
+  <td rowSpan="3" align="center"><ins>message</ins></td>
   <td><em>string</em></td>
  </tr>
  <tr></tr>
  <tr>
-  <td>Get/set response status message.</td>
+  <td>
+   Get/set response status message.
+  </td>
  </tr>
  <tr>
-  <td rowSpan="3" align="center"><strong>body*</strong></td>
+  <td rowSpan="3" align="center"><ins>body</ins></td>
   <td><em>(string | !Buffer | Object | <a href="https://nodejs.org/api/stream.html#stream" title="Body can be set as a stream to send data to clients.">!stream.Stream</a>)</em></td>
  </tr>
  <tr></tr>
  <tr>
-  <td>Get/set response body.</td>
+  <td>
+   Get/set response body.
+  </td>
  </tr>
  <tr>
-  <td rowSpan="3" align="center"><strong>length*</strong></td>
+  <td rowSpan="3" align="center"><ins>length</ins></td>
   <td><em>?number</em></td>
  </tr>
  <tr></tr>
  <tr>
-  <td>Return parsed response <code>Content-Length</code> when present. Set <code>Content-Length</code> field to <code>n</code>.</td>
+  <td>
+   Return parsed response <code>Content-Length</code> when present. Set <code>Content-Length</code> field to <code>n</code>.
+  </td>
  </tr>
  <tr>
-  <td rowSpan="3" align="center"><strong>type*</strong></td>
+  <td rowSpan="3" align="center"><ins>type</ins></td>
   <td><em>string</em></td>
  </tr>
  <tr></tr>
@@ -151,15 +167,17 @@ this.type = 'png'
   </td>
  </tr>
  <tr>
-  <td rowSpan="3" align="center"><strong>writable*</strong></td>
+  <td rowSpan="3" align="center"><ins>writable</ins></td>
   <td><em>boolean</em></td>
  </tr>
  <tr></tr>
  <tr>
-  <td>Checks if the request is writable. Tests for the existence of the socket as <em>Node.JS</em> sometimes does not set it.</td>
+  <td>
+   Checks if the request is writable. Tests for the existence of the socket as <em>Node.JS</em> sometimes does not set it.
+  </td>
  </tr>
  <tr>
-  <td rowSpan="3" align="center"><strong>lastModified*</strong></td>
+  <td rowSpan="3" align="center"><ins>lastModified</ins></td>
   <td><em>(string | Date)</em></td>
  </tr>
  <tr></tr>
@@ -177,15 +195,17 @@ this.response.lastModified = '2013-09-13'
   </td>
  </tr>
  <tr>
-  <td rowSpan="3" align="center"><strong>headerSent*</strong></td>
+  <td rowSpan="3" align="center"><ins>headerSent</ins></td>
   <td><em>boolean</em></td>
  </tr>
  <tr></tr>
  <tr>
-  <td>Check if a header has been written to the socket.</td>
+  <td>
+   Check if a header has been written to the socket.
+  </td>
  </tr>
  <tr>
-  <td rowSpan="3" align="center"><strong>etag*</strong></td>
+  <td rowSpan="3" align="center"><ins>etag</ins></td>
   <td><em>string</em></td>
  </tr>
  <tr></tr>
@@ -214,32 +234,38 @@ The rest of the properties not delegated to the context, can only be referenced 
   <th>Type &amp; Description</th>
  </tr></thead>
  <tr>
-  <td rowSpan="3" align="center"><strong>socket*</strong></td>
+  <td rowSpan="3" align="center"><ins>socket</ins></td>
   <td><em><a href="https://nodejs.org/api/net.html#net_class_net_socket" title="The socket underlying the request.">!net.Socket</a></em></td>
  </tr>
  <tr></tr>
  <tr>
-  <td>Return the request socket.</td>
+  <td>
+   Return the request socket.
+  </td>
  </tr>
  <tr>
-  <td rowSpan="3" align="center"><strong>header*</strong></td>
+  <td rowSpan="3" align="center"><ins>header</ins></td>
   <td><em>!Object&lt;string, string&gt;</em></td>
  </tr>
  <tr></tr>
  <tr>
-  <td>Return response header (<em>OutgoingHttpHeaders</em>).</td>
+  <td>
+   Return response header (<em>OutgoingHttpHeaders</em>).
+  </td>
  </tr>
  <tr>
-  <td rowSpan="3" align="center"><strong>headers*</strong></td>
+  <td rowSpan="3" align="center"><ins>headers</ins></td>
   <td><em>!Object&lt;string, string&gt;</em></td>
  </tr>
  <tr></tr>
  <tr>
-  <td>Return response header, alias as <code>response.header</code> (<em>OutgoingHttpHeaders</em>).</td>
+  <td>
+   Return response header, alias as <code>response.header</code> (<em>OutgoingHttpHeaders</em>).
+  </td>
  </tr>
  <tr>
-  <td rowSpan="3" align="center"><strong>get*</strong></td>
-  <td><em>function(string): string</em></td>
+  <td rowSpan="3" align="center"><ins>get</ins></td>
+  <td><em>(arg0: string) => string</em></td>
  </tr>
  <tr></tr>
  <tr>
@@ -256,12 +282,14 @@ this.get('content-type') // => "text/plain"
   </td>
  </tr>
  <tr>
-  <td rowSpan="3" align="center"><strong>is*</strong></td>
-  <td><em>function((string | !Array&lt;string&gt;), ...string): (string | boolean)</em></td>
+  <td rowSpan="3" align="center"><ins>is</ins></td>
+  <td><em>(arg0: (string | !Array&lt;string&gt;), ...args: string[]) => (string | boolean)</em></td>
  </tr>
  <tr></tr>
  <tr>
-  <td>Check whether the response is one of the listed types. Pretty much the same as <code>this.request.is()</code>.</td>
+  <td>
+   Check whether the response is one of the listed types. Pretty much the same as <code>this.request.is()</code>.
+  </td>
  </tr>
 </table>
 
@@ -272,43 +300,53 @@ this.get('content-type') // => "text/plain"
   <th>Type &amp; Description</th>
  </tr></thead>
  <tr>
-  <td rowSpan="3" align="center"><strong>app*</strong></td>
+  <td rowSpan="3" align="center"><ins>app</ins></td>
   <td><em><a href="Application#type-_goaapplication" title="The application interface.">!_goa.Application</a></em></td>
  </tr>
  <tr></tr>
  <tr>
-  <td>The reference to the application.</td>
+  <td>
+   The reference to the application.
+  </td>
  </tr>
  <tr>
-  <td rowSpan="3" align="center"><strong>ctx*</strong></td>
+  <td rowSpan="3" align="center"><ins>ctx</ins></td>
   <td><em><a href="Context#type-_goacontext" title="The context object for each request.">!_goa.Context</a></em></td>
  </tr>
  <tr></tr>
  <tr>
-  <td>The reference to the context instance.</td>
+  <td>
+   The reference to the context instance.
+  </td>
  </tr>
  <tr>
-  <td rowSpan="3" align="center"><strong>request*</strong></td>
+  <td rowSpan="3" align="center"><ins>request</ins></td>
   <td><em><a href="Request#type-_goarequest" title="The request object.">!_goa.Request</a></em></td>
  </tr>
  <tr></tr>
  <tr>
-  <td>The reference to the request instance.</td>
+  <td>
+   The reference to the request instance.
+  </td>
  </tr>
  <tr>
-  <td rowSpan="3" align="center"><strong>req*</strong></td>
-  <td><em><a href="https://nodejs.org/api/http.html#http_class_http_incomingmessage" title="The first argument to the &quot;request&quot; event.">!http.IncomingMessage</a></em></td>
- </tr>
- <tr></tr>
- <tr>
-  <td>The message from the client.</td>
- </tr>
- <tr>
-  <td rowSpan="3" align="center"><strong>res*</strong></td>
-  <td><em><a href="https://nodejs.org/api/http.html#http_class_http_serverresponse" title="The second parameter to the &quot;request&quot; event.">!http.ServerResponse</a></em></td>
+  <td rowSpan="3" align="center"><ins>req</ins></td>
+  <td><em><a href="https://nodejs.org/api/http.html#http_class_http_incomingmessage" title="A readable stream that receives data from the client in chunks. The first argument of the http.Server.on(&quot;request&quot;) event.">!http.IncomingMessage</a></em></td>
  </tr>
  <tr></tr>
  <tr>
-  <td>The response from the server.</td>
+  <td>
+   The message from the client.
+  </td>
+ </tr>
+ <tr>
+  <td rowSpan="3" align="center"><ins>res</ins></td>
+  <td><em><a href="https://nodejs.org/api/http.html#http_class_http_serverresponse" title="A writable stream that communicates data to the client. The second argument of the http.Server.on(&quot;request&quot;) event.">!http.ServerResponse</a></em></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>
+   The response from the server.
+  </td>
  </tr>
 </table>
