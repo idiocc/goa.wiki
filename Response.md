@@ -47,25 +47,6 @@ this.redirect('http://google.com')
   </td>
  </tr>
  <tr>
-  <td rowSpan="3" align="center"><ins>set</ins></td>
-  <td><em>(arg0: (string | !Object), arg1?: (string | !Array | number)) => void</em></td>
- </tr>
- <tr></tr>
- <tr>
-  <td>
-
-Set header `field` to `val`, or pass an object of header fields.
-
-_Examples_:
-
-```js
-this.set('Foo', ['bar', 'baz'])
-this.set('Accept', 'application/json')
-this.set({ Accept: 'text/plain', 'X-API-Key': 'tobi' })
-```
-  </td>
- </tr>
- <tr>
   <td rowSpan="3" align="center"><ins>vary</ins></td>
   <td><em>(arg0: string) => void</em></td>
  </tr>
@@ -221,6 +202,28 @@ this.response.etag = 'md5hashsum'
 this.response.etag = '"md5hashsum"'
 this.response.etag = 'W/"123456789"'
 ```
+  </td>
+ </tr>
+ <tr>
+  <td rowSpan="3" align="center"><ins>set</ins></td>
+  <td><em>(field: (string | !Object), val?: (string | !Array | number)) => void</em></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>
+
+Set header `field` to `val`, or pass an object of header fields.
+
+_Examples_:
+
+```js
+this.set('Foo', ['bar', 'baz'])
+this.set('Accept', 'application/json')
+this.set({ Accept: 'text/plain', 'X-API-Key': 'tobi' })
+```
+<br/>
+<kbd><strong>field*</strong></kbd> <em><code>(string \| !Object)</code></em>: The field to set, or an object of header fields.<br/>
+<kbd>val</kbd> <em><code>(string \| !Array \| number)</code></em> (optional): The value to set, when passing a single field.
   </td>
  </tr>
 </table>

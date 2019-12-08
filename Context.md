@@ -21,7 +21,7 @@ The total context consists of
 
 This allows to write the delegator classes, which are then extended both by the context, and the request/response objects themselves. This is consistent with how Koa typings were written.
 
-<strong><a name="type-_goacontext">`_goa.Context`</a></strong>: The context object for each request.
+<strong><a name="type-_goacontext">`_goa.Context`</a> extends <a href="#type-_goacontextdelegatedresponse" title="The response API available via Context.">`_goa.ContextDelegatedResponse`</a>, <a href="#type-_goacontextdelegatedrequest" title="The request API available via Context.">`_goa.ContextDelegatedRequest`</a></strong>: The context object for each request.
 <table>
  <thead><tr>
   <th>Name</th>
@@ -108,16 +108,6 @@ This allows to write the delegator classes, which are then extended both by the 
   </td>
  </tr>
  <tr>
-  <td rowSpan="3" align="center"><ins>onerror</ins></td>
-  <td><em>(arg0: !Error) => void</em></td>
- </tr>
- <tr></tr>
- <tr>
-  <td>
-   Default error handling.
-  </td>
- </tr>
- <tr>
   <td rowSpan="3" align="center"><ins>app</ins></td>
   <td><em><a href="Application#type-_goaapplication" title="The application interface.">!_goa.Application</a></em></td>
  </tr>
@@ -165,6 +155,17 @@ This allows to write the delegator classes, which are then extended both by the 
  <tr>
   <td>
    The response from the server.
+  </td>
+ </tr>
+ <tr>
+  <td rowSpan="3" align="center"><ins>onerror</ins></td>
+  <td><em>(error: !Error) => ?</em></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>
+   Default error handling.<br/>
+   <kbd><strong>error*</strong></kbd> <em><code>!Error</code></em>: The error.
   </td>
  </tr>
 </table>
@@ -215,25 +216,6 @@ this.redirect('http://google.com')
  <tr>
   <td>
    Remove header <code>field</code>.
-  </td>
- </tr>
- <tr>
-  <td rowSpan="3" align="center"><ins>set</ins></td>
-  <td><em>(arg0: (string | !Object), arg1?: (string | !Array | number)) => void</em></td>
- </tr>
- <tr></tr>
- <tr>
-  <td>
-
-Set header `field` to `val`, or pass an object of header fields.
-
-_Examples_:
-
-```js
-this.set('Foo', ['bar', 'baz'])
-this.set('Accept', 'application/json')
-this.set({ Accept: 'text/plain', 'X-API-Key': 'tobi' })
-```
   </td>
  </tr>
  <tr>
@@ -392,6 +374,28 @@ this.response.etag = 'md5hashsum'
 this.response.etag = '"md5hashsum"'
 this.response.etag = 'W/"123456789"'
 ```
+  </td>
+ </tr>
+ <tr>
+  <td rowSpan="3" align="center"><ins>set</ins></td>
+  <td><em>(field: (string | !Object), val?: (string | !Array | number)) => void</em></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>
+
+Set header `field` to `val`, or pass an object of header fields.
+
+_Examples_:
+
+```js
+this.set('Foo', ['bar', 'baz'])
+this.set('Accept', 'application/json')
+this.set({ Accept: 'text/plain', 'X-API-Key': 'tobi' })
+```
+<br/>
+<kbd><strong>field*</strong></kbd> <em><code>(string \| !Object)</code></em>: The field to set, or an object of header fields.<br/>
+<kbd>val</kbd> <em><code>(string \| !Array \| number)</code></em> (optional): The value to set, when passing a single field.
   </td>
  </tr>
 </table>

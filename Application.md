@@ -102,26 +102,6 @@ app.on('error', (err) => {
   </td>
  </tr>
  <tr>
-  <td rowSpan="3" align="center"><ins>listen</ins></td>
-  <td colSpan="2"><em>() => ?</em></td>
- </tr>
- <tr></tr>
- <tr>
-  <td colSpan="2">
-   Shorthand for: <code>http.createServer(app.callback()).listen(...)</code>
-  </td>
- </tr>
- <tr>
-  <td rowSpan="3" align="center"><ins>use</ins></td>
-  <td colSpan="2"><em>(arg0: <a href="#type-_goamiddleware" title="The function to handle requests which can be installed with the `.use` method.">!_goa.Middleware</a>) => <a href="#type-_goaapplication" title="The application interface.">!_goa.Application</a></em></td>
- </tr>
- <tr></tr>
- <tr>
-  <td colSpan="2">
-   Use the given middleware <code>fn</code>. Old-style middleware will be converted.
-  </td>
- </tr>
- <tr>
   <td rowSpan="3" align="center"><ins>callback</ins></td>
   <td colSpan="2"><em>() => function(<a href="https://nodejs.org/api/http.html#http_class_http_incomingmessage" title="A readable stream that receives data from the client in chunks. The first argument of the http.Server.on(&quot;request&quot;) event.">!http.IncomingMessage</a>, <a href="https://nodejs.org/api/http.html#http_class_http_serverresponse" title="A writable stream that communicates data to the client. The second argument of the http.Server.on(&quot;request&quot;) event.">!http.ServerResponse</a>)</em></td>
  </tr>
@@ -142,16 +122,6 @@ app.on('error', (err) => {
   </td>
  </tr>
  <tr>
-  <td rowSpan="3" align="center"><ins>onerror</ins></td>
-  <td colSpan="2"><em>(arg0: !Error) => ?</em></td>
- </tr>
- <tr></tr>
- <tr>
-  <td colSpan="2">
-   <code>＠private</code> Default error handler.
-  </td>
- </tr>
- <tr>
   <td rowSpan="3" align="center"><ins>subdomainOffset</ins></td>
   <td><em>number</em></td>
   <td rowSpan="3">-</td>
@@ -162,7 +132,43 @@ app.on('error', (err) => {
    For example, if the domain is "tobi.ferrets.example.com": If <code>app.subdomainOffset</code> is not set, request.subdomains is <code>["ferrets", "tobi"]</code>. If <code>app.subdomainOffset</code> is 3, request.subdomains is <code>["tobi"]</code>.
   </td>
  </tr>
+ <tr>
+  <td rowSpan="3" align="center"><ins>listen</ins></td>
+  <td colSpan="2"><em>() => ?</em></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td colSpan="2">
+   Shorthand for: <code>http.createServer(app.callback()).listen(...)</code>
+  </td>
+ </tr>
+ <tr>
+  <td rowSpan="3" align="center"><ins>use</ins></td>
+  <td colSpan="2"><em>(middleware: <a href="#type-_goamiddleware" title="The function to handle requests which can be installed with the `.use` method.">!_goa.Middleware</a>) => <a href="#type-_goaapplication" title="The application interface.">!_goa.Application</a></em></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td colSpan="2">
+   Use the given middleware <code>fn</code>. Old-style middleware will be converted.<br/>
+   <kbd><strong>middleware*</strong></kbd> <em><code><a href="#type-_goamiddleware" title="The function to handle requests which can be installed with the `.use` method.">!_goa.Middleware</a></code></em>: The middleware to install.
+  </td>
+ </tr>
+ <tr>
+  <td rowSpan="3" align="center"><ins>onerror</ins></td>
+  <td colSpan="2"><em>(error: !Error) => ?</em></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td colSpan="2">
+   <code>＠private</code> Default error handler.<br/>
+   <kbd><strong>error*</strong></kbd> <em><code>!Error</code></em>: The error.
+  </td>
+ </tr>
 </table>
 
 
-<code>function(<a href="Context#type-_goacontext" title="The context object for each request.">!_goa.Context</a>, !Function): *</code> <strong><a name="type-_goamiddleware">`_goa.Middleware`</a></strong>: The function to handle requests which can be installed with the `.use` method.
+## <code><ins>Middleware</ins>(</code><sub><br/>&nbsp;&nbsp;`ctx: !_goa.Context,`<br/>&nbsp;&nbsp;`next: !Function,`<br/></sub><code>): <i>(!Promise|void)</i></code>
+The function to handle requests which can be installed with the `.use` method.
+
+ - <kbd><strong>ctx*</strong></kbd> <em><code><a href="Context#type-_goacontext" title="The context object for each request.">!_goa.Context</a></code></em>: The context.
+ - <kbd><strong>next*</strong></kbd> <em>`!Function`</em>: The callback.
