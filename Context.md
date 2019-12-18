@@ -28,6 +28,16 @@ __<a name="type-context">`Context`</a> extends <a href="#type-contextdelegatedre
   <th>Type &amp; Description</th>
  </tr></thead>
  <tr>
+  <td rowSpan="3" align="center"><ins>constructor</ins></td>
+  <td><em>new () => <a href="#type-context" title="The context object for each request.">Context</a></em></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>
+   The application will construct instances of <em>Context</em> for each request manually.
+  </td>
+ </tr>
+ <tr>
   <td rowSpan="3" align="center"><ins>cookies</ins></td>
   <td><em><a href="https://github.com/idiocc/cookies/wiki/Cookies#type-cookies" title="The interface for Cookies: signed and unsigned cookies based on Keygrip.">!Cookies</a></em></td>
  </tr>

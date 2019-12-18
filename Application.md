@@ -14,6 +14,16 @@ app.on('error', (err) => {
   <th>Initial</th>
  </tr></thead>
  <tr>
+  <td rowSpan="3" align="center"><ins>constructor</ins></td>
+  <td colSpan="2"><em>new () => <a href="#type-application" title="The application interface.">Application</a></em></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td colSpan="2">
+   Constructor method.
+  </td>
+ </tr>
+ <tr>
   <td rowSpan="3" align="center"><ins>proxy</ins></td>
   <td><em>boolean</em></td>
   <td rowSpan="3"><code>false</code></td>
@@ -114,12 +124,12 @@ app.on('error', (err) => {
  </tr>
  <tr>
   <td rowSpan="3" align="center"><ins>listen</ins></td>
-  <td colSpan="2"><em>() => ?</em></td>
+  <td colSpan="2"><em>(...args: *[]) => <a href="https://nodejs.org/api/http.html#http_class_http_server" title="An HTTP server that extends net.Server to handle network requests.">!http.Server</a></em></td>
  </tr>
  <tr></tr>
  <tr>
   <td colSpan="2">
-   Shorthand for: <code>http.createServer(app.callback()).listen(...)</code>
+   Shorthand for: <code>http.createServer(app.callback()).listen(...)</code>.
   </td>
  </tr>
  <tr>
@@ -162,11 +172,31 @@ app.on('error', (err) => {
    <code>＠private</code> Default error handler.
   </td>
  </tr>
+ <tr>
+  <td rowSpan="3" align="center"><ins>toJSON</ins></td>
+  <td colSpan="2"><em>() => !Object</em></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td colSpan="2">
+   Return JSON representation.
+  </td>
+ </tr>
+ <tr>
+  <td rowSpan="3" align="center"><ins>inspect</ins></td>
+  <td colSpan="2"><em>() => !Object</em></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td colSpan="2">
+   <code>util.inspect()</code> implementation, which just returns the JSON output.
+  </td>
+ </tr>
 </table>
 
 
-## <code><ins>Middleware</ins>(</code><sub><br/>&nbsp;&nbsp;`ctx: !Context,`<br/>&nbsp;&nbsp;`next: !Function,`<br/></sub><code>): <i>(!Promise|void)</i></code>
+## <code><ins>Middleware</ins>(</code><sub><br/>&nbsp;&nbsp;`ctx: !Context,`<br/>&nbsp;&nbsp;`next=: !Function,`<br/></sub><code>): <i>(!Promise|void)</i></code>
 The function to handle requests which can be installed with the `.use` method.
 
  - <kbd><strong>ctx*</strong></kbd> <em><code><a href="Context#type-context" title="The context object for each request.">!Context</a></code></em>: The context.
- - <kbd><strong>next*</strong></kbd> <em>`!Function`</em>: The callback.
+ - <kbd>next</kbd> <em>`!Function`</em> (optional): The callback.
