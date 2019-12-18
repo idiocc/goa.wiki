@@ -237,15 +237,12 @@ __<a name="type-contextdelegatedresponse">`ContextDelegatedResponse`</a>__: The 
   <td>
 
 Return the response mime type void of parameters such as "charset". Set Content-Type response header with `type` through `mime.lookup()` when it does not contain a charset.
-
-_Examples_:
-
 ```js
-this.type = '.html'
-this.type = 'html'
-this.type = 'json'
-this.type = 'application/json'
-this.type = 'png'
+ctx.response.type = '.html'
+ctx.response.type = 'html'
+ctx.response.type = 'json'
+ctx.response.type = 'application/json'
+ctx.response.type = 'png'
 ```
   </td>
  </tr>
@@ -268,12 +265,9 @@ this.type = 'png'
   <td>
 
 Get the Last-Modified date in Date form, if it exists. Set the Last-Modified date using a string or a Date.
-
-_Examples_:
-
 ```js
-this.response.lastModified = new Date()
-this.response.lastModified = '2013-09-13'
+ctx.response.lastModified = new Date()
+ctx.response.lastModified = '2013-09-13'
 ```
   </td>
  </tr>
@@ -296,13 +290,10 @@ this.response.lastModified = '2013-09-13'
   <td>
 
 Get/Set the ETag of a response. This will normalize the quotes if necessary.
-
-_Examples_:
-
 ```js
-this.response.etag = 'md5hashsum'
-this.response.etag = '"md5hashsum"'
-this.response.etag = 'W/"123456789"'
+ctx.response.etag = 'md5hashsum'
+ctx.response.etag = '"md5hashsum"'
+ctx.response.etag = 'W/"123456789"'
 ```
   </td>
  </tr>
@@ -313,9 +304,7 @@ this.response.etag = 'W/"123456789"'
  <tr></tr>
  <tr>
   <td>
-   Set Content-Disposition header to "attachment" with optional <code>filename</code>.<br/>
-   <kbd><strong>filename*</strong></kbd> <em><code>string</code></em>: The filename.<br/>
-   <kbd><strong>options*</strong></kbd> <em><code>!ContentDisposition</code></em>: Options.
+   Set Content-Disposition header to "attachment" with optional <code>filename</code>.
   </td>
  </tr>
  <tr>
@@ -327,18 +316,12 @@ this.response.etag = 'W/"123456789"'
   <td>
 
 Perform a 302 redirect to `url`. The string "back" is special-cased to provide Referrer support, when Referrer is not present `alt` or "/" is used.
-
-_Examples_:
-
 ```js
-this.redirect('back')
-this.redirect('back', '/index.html')
-this.redirect('/login')
-this.redirect('http://google.com')
+ctx.response.redirect('back')
+ctx.response.redirect('back', '/index.html')
+ctx.response.redirect('/login')
+ctx.response.redirect('http://google.com')
 ```
-<br/>
-<kbd><strong>url*</strong></kbd> <em>`string`</em>: The URL to redirect to.<br/>
-<kbd>referrer</kbd> <em>`string`</em> (optional): The referrer to set when redirecting.
   </td>
  </tr>
  <tr>
@@ -348,8 +331,7 @@ this.redirect('http://google.com')
  <tr></tr>
  <tr>
   <td>
-   Remove header <code>field</code>.<br/>
-   <kbd><strong>field*</strong></kbd> <em><code>string</code></em>: The name of the header to remove.
+   Remove header <code>field</code>.
   </td>
  </tr>
  <tr>
@@ -361,17 +343,11 @@ this.redirect('http://google.com')
   <td>
 
 Set header `field` to `val`, or pass an object of header fields.
-
-_Examples_:
-
 ```js
-this.set('Foo', ['bar', 'baz'])
-this.set('Accept', 'application/json')
-this.set({ Accept: 'text/plain', 'X-API-Key': 'tobi' })
+ctx.response.set('Foo', ['bar', 'baz'])
+ctx.response.set('Accept', 'application/json')
+ctx.response.set({ Accept: 'text/plain', 'X-API-Key': 'tobi' })
 ```
-<br/>
-<kbd><strong>field*</strong></kbd> <em><code>(string \| !Object)</code></em>: The field to set, or an object of header fields.<br/>
-<kbd>val</kbd> <em><code>(string \| !Array \| number)</code></em> (optional): The value to set, when passing a single field.
   </td>
  </tr>
  <tr>
@@ -381,8 +357,7 @@ this.set({ Accept: 'text/plain', 'X-API-Key': 'tobi' })
  <tr></tr>
  <tr>
   <td>
-   Vary on <code>field</code>.<br/>
-   <kbd><strong>field*</strong></kbd> <em><code>string</code></em>: The name of the header to vary on.
+   Vary on <code>field</code>.
   </td>
  </tr>
  <tr>
@@ -394,18 +369,14 @@ this.set({ Accept: 'text/plain', 'X-API-Key': 'tobi' })
   <td>
 
 Append additional header `field` with value `val`.
-
-_Examples_:
-
 ```js
-this.append('Link', ['<http://localhost>',
-                     '<http://localhost:3000>'])
-this.append('Set-Cookie', 'foo=bar; Path=/; HttpOnly')
-this.append('Warning', '199 Miscellaneous warning')
+ctx.response.append('Link', [
+  '<http://localhost>',
+  '<http://localhost:3000>',
+])
+ctx.response.append('Set-Cookie', 'foo=bar; Path=/; HttpOnly')
+ctx.response.append('Warning', '199 Miscellaneous warning')
 ```
-<br/>
-<kbd><strong>field*</strong></kbd> <em>`string`</em>: The header name to append values to.<br/>
-<kbd><strong>val*</strong></kbd> <em><code>(string \| !Array)</code></em>: The value or values to append.
   </td>
  </tr>
  <tr>

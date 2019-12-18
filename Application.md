@@ -16,7 +16,7 @@ app.on('error', (err) => {
  <tr>
   <td rowSpan="3" align="center"><ins>proxy</ins></td>
   <td><em>boolean</em></td>
-  <td rowSpan="3">-</td>
+  <td rowSpan="3"><code>false</code></td>
  </tr>
  <tr></tr>
  <tr>
@@ -27,7 +27,7 @@ app.on('error', (err) => {
  <tr>
   <td rowSpan="3" align="center"><ins>middleware</ins></td>
   <td><em>!Array&lt;<a href="#type-middleware" title="The function to handle requests which can be installed with the `.use` method.">!Middleware</a>&gt;</em></td>
-  <td rowSpan="3">-</td>
+  <td rowSpan="3"><code>[]</code></td>
  </tr>
  <tr></tr>
  <tr>

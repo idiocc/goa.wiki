@@ -55,15 +55,12 @@ __<a name="type-contextdelegatedresponse">`ContextDelegatedResponse`</a>__: The 
   <td>
 
 Return the response mime type void of parameters such as "charset". Set Content-Type response header with `type` through `mime.lookup()` when it does not contain a charset.
-
-_Examples_:
-
 ```js
-this.type = '.html'
-this.type = 'html'
-this.type = 'json'
-this.type = 'application/json'
-this.type = 'png'
+ctx.response.type = '.html'
+ctx.response.type = 'html'
+ctx.response.type = 'json'
+ctx.response.type = 'application/json'
+ctx.response.type = 'png'
 ```
   </td>
  </tr>
@@ -86,12 +83,9 @@ this.type = 'png'
   <td>
 
 Get the Last-Modified date in Date form, if it exists. Set the Last-Modified date using a string or a Date.
-
-_Examples_:
-
 ```js
-this.response.lastModified = new Date()
-this.response.lastModified = '2013-09-13'
+ctx.response.lastModified = new Date()
+ctx.response.lastModified = '2013-09-13'
 ```
   </td>
  </tr>
@@ -114,13 +108,10 @@ this.response.lastModified = '2013-09-13'
   <td>
 
 Get/Set the ETag of a response. This will normalize the quotes if necessary.
-
-_Examples_:
-
 ```js
-this.response.etag = 'md5hashsum'
-this.response.etag = '"md5hashsum"'
-this.response.etag = 'W/"123456789"'
+ctx.response.etag = 'md5hashsum'
+ctx.response.etag = '"md5hashsum"'
+ctx.response.etag = 'W/"123456789"'
 ```
   </td>
  </tr>
@@ -141,15 +132,13 @@ this.response.etag = 'W/"123456789"'
  <tr></tr>
  <tr>
   <td>
-   Perform a 302 redirect to <code>url</code>. The string "back" is special-cased to provide Referrer support, when Referrer is not present <code>alt</code> or "/" is used.
 
-   <em>Examples</em>:
-
+Perform a 302 redirect to `url`. The string "back" is special-cased to provide Referrer support, when Referrer is not present `alt` or "/" is used.
 ```js
-this.redirect('back')
-this.redirect('back', '/index.html')
-this.redirect('/login')
-this.redirect('http://google.com')
+ctx.response.redirect('back')
+ctx.response.redirect('back', '/index.html')
+ctx.response.redirect('/login')
+ctx.response.redirect('http://google.com')
 ```
   </td>
  </tr>
@@ -170,14 +159,12 @@ this.redirect('http://google.com')
  <tr></tr>
  <tr>
   <td>
-   Set header <code>field</code> to <code>val</code>, or pass an object of header fields.
 
-   <em>Examples</em>:
-
+Set header `field` to `val`, or pass an object of header fields.
 ```js
-this.set('Foo', ['bar', 'baz'])
-this.set('Accept', 'application/json')
-this.set({ Accept: 'text/plain', 'X-API-Key': 'tobi' })
+ctx.response.set('Foo', ['bar', 'baz'])
+ctx.response.set('Accept', 'application/json')
+ctx.response.set({ Accept: 'text/plain', 'X-API-Key': 'tobi' })
 ```
   </td>
  </tr>
@@ -198,15 +185,15 @@ this.set({ Accept: 'text/plain', 'X-API-Key': 'tobi' })
  <tr></tr>
  <tr>
   <td>
-   Append additional header <code>field</code> with value <code>val</code>.
 
-   <em>Examples</em>:
-
+Append additional header `field` with value `val`.
 ```js
-this.append('Link', ['<http://localhost>',
-                     '<http://localhost:3000>'])
-this.append('Set-Cookie', 'foo=bar; Path=/; HttpOnly')
-this.append('Warning', '199 Miscellaneous warning')
+ctx.response.append('Link', [
+  '<http://localhost>',
+  '<http://localhost:3000>',
+])
+ctx.response.append('Set-Cookie', 'foo=bar; Path=/; HttpOnly')
+ctx.response.append('Warning', '199 Miscellaneous warning')
 ```
   </td>
  </tr>
@@ -262,25 +249,22 @@ __<a name="type-baseresponse">`BaseResponse`</a> extends <a href="#type-contextd
  </tr>
  <tr>
   <td rowSpan="3" align="center"><ins>get</ins></td>
-  <td><em>(arg0: string) => string</em></td>
+  <td><em>(header: string) => string</em></td>
  </tr>
  <tr></tr>
  <tr>
   <td>
 
 Return response header.
-
-_Examples_:
-
 ```js
-this.get('Content-Type') // => "text/plain"
-this.get('content-type') // => "text/plain"
+ctx.response.get('Content-Type') // => "text/plain"
+ctx.response.get('content-type') // => "text/plain"
 ```
   </td>
  </tr>
  <tr>
   <td rowSpan="3" align="center"><ins>is</ins></td>
-  <td><em>(arg0: (string | !Array&lt;string&gt;), ...args: string[]) => (string | boolean)</em></td>
+  <td><em>(type: (!Array&lt;string&gt; | string), ...types: string[]) => (string | boolean)</em></td>
  </tr>
  <tr></tr>
  <tr>
