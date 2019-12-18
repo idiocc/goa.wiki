@@ -6,7 +6,7 @@ app.on('error', (err) => {
 })
 ```
 
-<strong><a name="type-_goaapplication">`_goa.Application`</a> extends <a title="Emits named events that cause listeners to be called." href="https://nodejs.org/api/events.html#events_class_eventemitter">`events.EventEmitter`</a></strong>: The application interface.
+<strong><a name="type-application">`Application`</a> extends <a title="Emits named events that cause listeners to be called." href="https://nodejs.org/api/events.html#events_class_eventemitter">`events.EventEmitter`</a></strong>: The application interface.
 <table>
  <thead><tr>
   <th>Name</th>
@@ -26,7 +26,7 @@ app.on('error', (err) => {
  </tr>
  <tr>
   <td rowSpan="3" align="center"><ins>middleware</ins></td>
-  <td><em>!Array&lt;<a href="#type-_goamiddleware" title="The function to handle requests which can be installed with the `.use` method.">!_goa.Middleware</a>&gt;</em></td>
+  <td><em>!Array&lt;<a href="#type-middleware" title="The function to handle requests which can be installed with the `.use` method.">!Middleware</a>&gt;</em></td>
   <td rowSpan="3">-</td>
  </tr>
  <tr></tr>
@@ -37,7 +37,7 @@ app.on('error', (err) => {
  </tr>
  <tr>
   <td rowSpan="3" align="center"><ins>context</ins></td>
-  <td><em><a href="Context#type-_goacontext" title="The context object for each request.">!_goa.Context</a></em></td>
+  <td><em><a href="Context#type-context" title="The context object for each request.">!Context</a></em></td>
   <td rowSpan="3">-</td>
  </tr>
  <tr></tr>
@@ -48,7 +48,7 @@ app.on('error', (err) => {
  </tr>
  <tr>
   <td rowSpan="3" align="center"><ins>request</ins></td>
-  <td><em><a href="Request#type-_goarequest" title="The request object.">!_goa.Request</a></em></td>
+  <td><em><a href="Request#type-request" title="The request object.">!Request</a></em></td>
   <td rowSpan="3">-</td>
  </tr>
  <tr></tr>
@@ -59,7 +59,7 @@ app.on('error', (err) => {
  </tr>
  <tr>
   <td rowSpan="3" align="center"><ins>response</ins></td>
-  <td><em><a href="Response#type-_goaresponse" title="The response object.">!_goa.Response</a></em></td>
+  <td><em><a href="Response#type-response" title="The response object.">!Response</a></em></td>
   <td rowSpan="3">-</td>
  </tr>
  <tr></tr>
@@ -81,7 +81,7 @@ app.on('error', (err) => {
  </tr>
  <tr>
   <td rowSpan="3" align="center"><ins>keys</ins></td>
-  <td><em>!(<a href="https://github.com/idiocc/cookies/wiki/Keygrip#type-_goakeygrip" title="Keygrip is a tool to encrypt sessions using a set of keys">_goa.Keygrip</a> | Array&lt;string&gt;)</em></td>
+  <td><em>!(<a href="https://github.com/idiocc/cookies/wiki/Keygrip#type-_goakeygrip" title="Keygrip is a tool to encrypt sessions using a set of keys">Keygrip</a> | Array&lt;string&gt;)</em></td>
   <td rowSpan="3">-</td>
  </tr>
  <tr></tr>
@@ -144,13 +144,12 @@ app.on('error', (err) => {
  </tr>
  <tr>
   <td rowSpan="3" align="center"><ins>use</ins></td>
-  <td colSpan="2"><em>(middleware: <a href="#type-_goamiddleware" title="The function to handle requests which can be installed with the `.use` method.">!_goa.Middleware</a>) => <a href="#type-_goaapplication" title="The application interface.">!_goa.Application</a></em></td>
+  <td colSpan="2"><em>(middleware: <a href="#type-middleware" title="The function to handle requests which can be installed with the `.use` method.">!Middleware</a>) => <a href="#type-application" title="The application interface.">!Application</a></em></td>
  </tr>
  <tr></tr>
  <tr>
   <td colSpan="2">
-   Use the given middleware <code>fn</code>. Old-style middleware will be converted.<br/>
-   <kbd><strong>middleware*</strong></kbd> <em><code><a href="#type-_goamiddleware" title="The function to handle requests which can be installed with the `.use` method.">!_goa.Middleware</a></code></em>: The middleware to install.
+   Use the given middleware <code>fn</code>. Old-style middleware will be converted.
   </td>
  </tr>
  <tr>
@@ -160,15 +159,14 @@ app.on('error', (err) => {
  <tr></tr>
  <tr>
   <td colSpan="2">
-   <code>＠private</code> Default error handler.<br/>
-   <kbd><strong>error*</strong></kbd> <em><code>!Error</code></em>: The error.
+   <code>＠private</code> Default error handler.
   </td>
  </tr>
 </table>
 
 
-## <code><ins>Middleware</ins>(</code><sub><br/>&nbsp;&nbsp;`ctx: !_goa.Context,`<br/>&nbsp;&nbsp;`next: !Function,`<br/></sub><code>): <i>(!Promise|void)</i></code>
+## <code><ins>Middleware</ins>(</code><sub><br/>&nbsp;&nbsp;`ctx: !Context,`<br/>&nbsp;&nbsp;`next: !Function,`<br/></sub><code>): <i>(!Promise|void)</i></code>
 The function to handle requests which can be installed with the `.use` method.
 
- - <kbd><strong>ctx*</strong></kbd> <em><code><a href="Context#type-_goacontext" title="The context object for each request.">!_goa.Context</a></code></em>: The context.
+ - <kbd><strong>ctx*</strong></kbd> <em><code><a href="Context#type-context" title="The context object for each request.">!Context</a></code></em>: The context.
  - <kbd><strong>next*</strong></kbd> <em>`!Function`</em>: The callback.

@@ -6,9 +6,9 @@ The context is created from the base prototype for each request. It can be used 
 
 <a name="table-of-contents"></a>
 
-* [`_goa.Context`](#type-_goacontext)
-* [`_goa.ContextDelegatedResponse`](#type-_goacontextdelegatedresponse)
-* [`_goa.ContextDelegatedRequest`](#type-_goacontextdelegatedrequest)
+* [`Context`](#type-context)
+* [`ContextDelegatedResponse`](#type-contextdelegatedresponse)
+* [`ContextDelegatedRequest`](#type-contextdelegatedrequest)
 <img src="https://github.com/idiocc/goa/blob/master/doc-wiki/context.gif" alt="Context API">
 
 </td></tr>
@@ -21,7 +21,7 @@ The total context consists of
 
 This allows to write the delegator classes, which are then extended both by the context, and the request/response objects themselves. This is consistent with how Koa typings were written.
 
-<strong><a name="type-_goacontext">`_goa.Context`</a> extends <a href="#type-_goacontextdelegatedresponse" title="The response API available via Context.">`_goa.ContextDelegatedResponse`</a>, <a href="#type-_goacontextdelegatedrequest" title="The request API available via Context.">`_goa.ContextDelegatedRequest`</a></strong>: The context object for each request.
+__<a name="type-context">`Context`</a> extends <a href="#type-contextdelegatedresponse" title="The response API available via Context.">`ContextDelegatedResponse`</a>, <a href="#type-contextdelegatedrequest" title="The request API available via Context.">`ContextDelegatedRequest`</a>__: The context object for each request.
 <table>
  <thead><tr>
   <th>Name</th>
@@ -29,7 +29,7 @@ This allows to write the delegator classes, which are then extended both by the 
  </tr></thead>
  <tr>
   <td rowSpan="3" align="center"><ins>cookies</ins></td>
-  <td><em><a href="https://github.com/idiocc/cookies/wiki/Cookies#type-cookies" title="The interface for Cookies: signed and unsigned cookies based on Keygrip.">!_goa.Cookies</a></em></td>
+  <td><em><a href="https://github.com/idiocc/cookies/wiki/Cookies#type-cookies" title="The interface for Cookies: signed and unsigned cookies based on Keygrip.">!Cookies</a></em></td>
  </tr>
  <tr></tr>
  <tr>
@@ -68,48 +68,8 @@ This allows to write the delegator classes, which are then extended both by the 
   </td>
  </tr>
  <tr>
-  <td rowSpan="3" align="center"><ins>inspect</ins></td>
-  <td><em>() => ?</em></td>
- </tr>
- <tr></tr>
- <tr>
-  <td>
-   util.inspect() implementation, which just returns the JSON output.
-  </td>
- </tr>
- <tr>
-  <td rowSpan="3" align="center"><ins>toJSON</ins></td>
-  <td><em>() => ?</em></td>
- </tr>
- <tr></tr>
- <tr>
-  <td>
-   Return JSON representation.
-  </td>
- </tr>
- <tr>
-  <td rowSpan="3" align="center"><ins>assert</ins></td>
-  <td><em>() => ?</em></td>
- </tr>
- <tr></tr>
- <tr>
-  <td>
-   Similar to .throw(), adds assertion.
-  </td>
- </tr>
- <tr>
-  <td rowSpan="3" align="center"><ins>throw</ins></td>
-  <td><em>() => ?</em></td>
- </tr>
- <tr></tr>
- <tr>
-  <td>
-   Throw an error with <code>msg</code> and optional <code>status</code> defaulting to 500. Note that these are user-level errors, and the message may be exposed to the client.
-  </td>
- </tr>
- <tr>
   <td rowSpan="3" align="center"><ins>app</ins></td>
-  <td><em><a href="Application#type-_goaapplication" title="The application interface.">!_goa.Application</a></em></td>
+  <td><em><a href="Application#type-application" title="The application interface.">!Application</a></em></td>
  </tr>
  <tr></tr>
  <tr>
@@ -119,7 +79,7 @@ This allows to write the delegator classes, which are then extended both by the 
  </tr>
  <tr>
   <td rowSpan="3" align="center"><ins>request</ins></td>
-  <td><em><a href="Request#type-_goarequest" title="The request object.">!_goa.Request</a></em></td>
+  <td><em><a href="Request#type-request" title="The request object.">!Request</a></em></td>
  </tr>
  <tr></tr>
  <tr>
@@ -129,7 +89,7 @@ This allows to write the delegator classes, which are then extended both by the 
  </tr>
  <tr>
   <td rowSpan="3" align="center"><ins>response</ins></td>
-  <td><em><a href="Response#type-_goaresponse" title="The response object.">!_goa.Response</a></em></td>
+  <td><em><a href="Response#type-response" title="The response object.">!Response</a></em></td>
  </tr>
  <tr></tr>
  <tr>
@@ -158,21 +118,71 @@ This allows to write the delegator classes, which are then extended both by the 
   </td>
  </tr>
  <tr>
+  <td rowSpan="3" align="center"><ins>inspect</ins></td>
+  <td><em>() => !Object</em></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>
+   <code>util.inspect()</code> implementation, which just returns the JSON output.
+  </td>
+ </tr>
+ <tr>
+  <td rowSpan="3" align="center"><ins>toJSON</ins></td>
+  <td><em>() => !Object</em></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>
+   Return JSON representation.
+  </td>
+ </tr>
+ <tr>
+  <td rowSpan="3" align="center"><ins>assert</ins></td>
+  <td><em>(value: *, status: number, message?: string, opts?: !Object) => ?</em></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>
+   Similar to .throw(), adds assertion.
+```js
+ctx.assert(ctx.user, 401, 'Please login!')
+```
+  </td>
+ </tr>
+ <tr>
+  <td rowSpan="3" align="center"><ins>throw</ins></td>
+  <td><em>(status?: number, message?: string, props?: string) => ?</em></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>
+
+Throw an error with `msg` and optional `status` defaulting to 500. Note that these are user-level errors, and the message may be exposed to the client.
+```js
+ctx.throw(403)
+ctx.throw(400, 'name required')
+ctx.throw('something exploded')
+ctx.throw(new Error('invalid'))
+ctx.throw(400, new Error('invalid'))
+```
+  </td>
+ </tr>
+ <tr>
   <td rowSpan="3" align="center"><ins>onerror</ins></td>
   <td><em>(error: !Error) => ?</em></td>
  </tr>
  <tr></tr>
  <tr>
   <td>
-   Default error handling.<br/>
-   <kbd><strong>error*</strong></kbd> <em><code>!Error</code></em>: The error.
+   Default error handling.
   </td>
  </tr>
 </table>
 
 The base _Context_ contains the cookies, error throwing, state and other APIs, and also allows to access the request and response instances.
 
-<strong><a name="type-_goacontextdelegatedresponse">`_goa.ContextDelegatedResponse`</a></strong>: The response API available via Context.
+__<a name="type-contextdelegatedresponse">`ContextDelegatedResponse`</a>__: The response API available via Context.
 <table>
  <thead><tr>
   <th>Name</th>
@@ -298,14 +308,14 @@ this.response.etag = 'W/"123456789"'
  </tr>
  <tr>
   <td rowSpan="3" align="center"><ins>attachment</ins></td>
-  <td><em>(filename: string, options: !_goa.ContentDisposition) => void</em></td>
+  <td><em>(filename: string, options: !ContentDisposition) => void</em></td>
  </tr>
  <tr></tr>
  <tr>
   <td>
    Set Content-Disposition header to "attachment" with optional <code>filename</code>.<br/>
    <kbd><strong>filename*</strong></kbd> <em><code>string</code></em>: The filename.<br/>
-   <kbd><strong>options*</strong></kbd> <em><code>!_goa.ContentDisposition</code></em>: Options.
+   <kbd><strong>options*</strong></kbd> <em><code>!ContentDisposition</code></em>: Options.
   </td>
  </tr>
  <tr>
@@ -412,139 +422,12 @@ this.append('Warning', '199 Miscellaneous warning')
 
 The methods from the [_Response_](Response) API are proxied in the context.
 
-<strong><a name="type-_goacontextdelegatedrequest">`_goa.ContextDelegatedRequest`</a></strong>: The request API available via Context.
+__<a name="type-contextdelegatedrequest">`ContextDelegatedRequest`</a>__: The request API available via Context.
 <table>
  <thead><tr>
   <th>Name</th>
   <th>Type &amp; Description</th>
  </tr></thead>
- <tr>
-  <td rowSpan="3" align="center"><ins>acceptsLanguages</ins></td>
-  <td><em>(arg0?: (!Array&lt;string&gt; | string), ...args: string[]) => (string | !Array&lt;string&gt; | boolean)</em></td>
- </tr>
- <tr></tr>
- <tr>
-  <td>
-   Return accepted languages or best fit based on <code>langs</code>. Given <code>Accept-Language: en;q=0.8, es, pt</code> an array sorted by quality is returned: <code>['es', 'pt', 'en']</code>.
-  </td>
- </tr>
- <tr>
-  <td rowSpan="3" align="center"><ins>acceptsEncodings</ins></td>
-  <td><em>(arg0?: (!Array&lt;string&gt; | string), ...args: string[]) => (string | !Array&lt;string&gt; | boolean)</em></td>
- </tr>
- <tr></tr>
- <tr>
-  <td>
-   Return accepted encodings or best fit based on <code>encodings</code>. Given <code>Accept-Encoding: gzip, deflate</code> an array sorted by quality is returned: <code>['gzip', 'deflate']</code>.
-  </td>
- </tr>
- <tr>
-  <td rowSpan="3" align="center"><ins>acceptsCharsets</ins></td>
-  <td><em>(arg0?: (!Array&lt;string&gt; | string), ...args: string[]) => (string | !Array&lt;string&gt; | boolean)</em></td>
- </tr>
- <tr></tr>
- <tr>
-  <td>
-   Return accepted charsets or best fit based on <code>charsets</code>. Given <code>Accept-Charset: utf-8, iso-8859-1;q=0.2, utf-7;q=0.5</code> an array sorted by quality is returned: <code>['utf-8', 'utf-7', 'iso-8859-1']</code>.
-  </td>
- </tr>
- <tr>
-  <td rowSpan="3" align="center"><ins>accepts</ins></td>
-  <td><em>(arg0?: (!Array&lt;string&gt; | string), ...args: string[]) => (string | !Array&lt;string&gt; | boolean)</em></td>
- </tr>
- <tr></tr>
- <tr>
-  <td>
-
-Check if the given `type(s)` is acceptable, returning the best match when true, otherwise `false`, in which case you should respond with 406 "Not Acceptable".
-
-The `type` value may be a single mime type string such as "application/json", the extension name such as "json" or an array `["json", "html", "text/plain"]`. When a list or array is given the _best_ match, if any is returned. When no types are given as arguments, returns all types accepted by the client in the preference order.
-
-_Examples_:
-
-- Accept: text/html
-
-    ```js
-    this.types('html') => "html"
-    ```
-- Accept: text/＊, application/json
-
-    ```js
-    this.types('html') => "html"
-    this.types('text/html') => "text/html"
-    this.types('json', 'text') => "json"
-    this.types('application/json') => "application/json"
-    ```
-- Accept: text/＊, application/json
-
-    ```js
-    this.types('image/png') => false
-    this.types('png') => false
-    ```
-- Accept: text/＊;q=.5, application/json
-
-    ```js
-    this.types(['html', 'json']) => "json"
-    this.types('html', 'json') => "json"
-    ```
-- Accept: application/＊;q=0.2, image/jpeg;q=0.8, text/html, text/plain
-
-    ```js
-    this.types() => ["text/html", "text/plain",
-      "image/jpeg", "application/＊"]
-    ```
-  </td>
- </tr>
- <tr>
-  <td rowSpan="3" align="center"><ins>get</ins></td>
-  <td><em>(arg0: string) => string</em></td>
- </tr>
- <tr></tr>
- <tr>
-  <td>
-
-Return request header. The `Referrer` header field is special-cased, both `Referrer` and `Referer` are interchangeable.
-
-_Examples_:
-
-```js
-this.get('Content-Type') => "text/plain"
-this.get('content-type') => "text/plain"
-this.get('Something') => undefined
-```
-  </td>
- </tr>
- <tr>
-  <td rowSpan="3" align="center"><ins>is</ins></td>
-  <td><em>(arg0: (!Array&lt;string&gt; | string), ...args: string[]) => ?</em></td>
- </tr>
- <tr></tr>
- <tr>
-  <td>
-
-Check if the incoming request contains the "Content-Type" header field, and it contains any of the give mime `type`s. If there is no request body, `null` is returned. If there is no content type, `false` is returned. Otherwise, it returns the first `type` that matches.
-
-_Examples_:
-
-- With Content-Type: text/html; charset=utf-8
-
-    ```js
-    this.is('html'); // => 'html'
-    this.is('text/html'); // => 'text/html'
-    this.is('text/*', 'application/json');
-      // => 'text/html'
-    ```
-- When Content-Type is application/json
-
-    ```js
-    this.is('json', 'urlencoded'); // => 'json'
-    this.is('application/json'); // => 'application/json'
-    this.is('html', 'application/*');
-              // => 'application/json'
-    this.is('html'); // => false
-    ```
-  </td>
- </tr>
  <tr>
   <td rowSpan="3" align="center"><ins>querystring</ins></td>
   <td><em>string</em></td>
@@ -627,7 +510,7 @@ _Examples_:
  </tr>
  <tr>
   <td rowSpan="3" align="center"><ins>accept</ins></td>
-  <td><em><a href="https://github.com/idiocc/accepts/wiki/Accepts#type-_goaaccepts" title="The _Accepts_ API.">_goa.Accepts</a></em></td>
+  <td><em><a href="https://github.com/idiocc/accepts/wiki/Accepts#type-_goaaccepts" title="The _Accepts_ API.">Accepts</a></em></td>
  </tr>
  <tr></tr>
  <tr>
@@ -776,6 +659,146 @@ _Examples_:
  <tr>
   <td>
    Request remote address. Supports X-Forwarded-For when app.proxy is true.
+  </td>
+ </tr>
+ <tr>
+  <td rowSpan="3" align="center"><ins>acceptsLanguages</ins></td>
+  <td><em>(language?: (!Array&lt;string&gt; | string), ...languages: string[]) => (string | !Array&lt;string&gt; | boolean)</em></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>
+   Return accepted languages or best fit based on <code>langs</code>. Given <code>Accept-Language: en;q=0.8, es, pt</code> an array sorted by quality is returned: <code>['es', 'pt', 'en']</code>.<br/>
+   <kbd>language</kbd> <em><code>(!Array&lt;string&gt; \| string)</code></em> (optional): The language to check as a parameter, or multiple languages as an array.<br/>
+   <kbd>...languages</kbd> <em><code>string</code></em> (optional): Languages to check as parameters.
+  </td>
+ </tr>
+ <tr>
+  <td rowSpan="3" align="center"><ins>acceptsEncodings</ins></td>
+  <td><em>(encoding?: (!Array&lt;string&gt; | string), ...encodings: string[]) => (string | !Array&lt;string&gt; | boolean)</em></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>
+   Return accepted encodings or best fit based on <code>encodings</code>. Given <code>Accept-Encoding: gzip, deflate</code> an array sorted by quality is returned: <code>['gzip', 'deflate']</code>.<br/>
+   <kbd>encoding</kbd> <em><code>(!Array&lt;string&gt; \| string)</code></em> (optional): The encoding to check as a parameter, or multiple encodings as an array.<br/>
+   <kbd>...encodings</kbd> <em><code>string</code></em> (optional): Encodings to check as parameters.
+  </td>
+ </tr>
+ <tr>
+  <td rowSpan="3" align="center"><ins>acceptsCharsets</ins></td>
+  <td><em>(charset?: (!Array&lt;string&gt; | string), ...charsets: string[]) => (string | !Array&lt;string&gt; | boolean)</em></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>
+   Return accepted charsets or best fit based on <code>charsets</code>. Given <code>Accept-Charset: utf-8, iso-8859-1;q=0.2, utf-7;q=0.5</code> an array sorted by quality is returned: <code>['utf-8', 'utf-7', 'iso-8859-1']</code>.<br/>
+   <kbd>charset</kbd> <em><code>(!Array&lt;string&gt; \| string)</code></em> (optional): The charset to check as a parameter, or multiple charsets as an array.<br/>
+   <kbd>...charsets</kbd> <em><code>string</code></em> (optional): Charsets to check as parameters.
+  </td>
+ </tr>
+ <tr>
+  <td rowSpan="3" align="center"><ins>accepts</ins></td>
+  <td><em>(type?: (!Array&lt;string&gt; | string), ...types: string[]) => (string | !Array&lt;string&gt; | boolean)</em></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>
+
+Check if the given `type(s)` is acceptable, returning the best match when true, otherwise `false`, in which case you should respond with 406 "Not Acceptable".
+
+The `type` value may be a single mime type string such as "application/json", the extension name such as "json" or an array `["json", "html", "text/plain"]`. When a list or array is given the _best_ match, if any is returned. When no types are given as arguments, returns all types accepted by the client in the preference order.<br/>
+<kbd>type</kbd> <em><code>(!Array&lt;string&gt; \| string)</code></em> (optional): The type to check as a parameter, or multiple types as an array.<br/>
+<kbd>...types</kbd> <em>`string`</em> (optional): Types to check as parameters.
+_Examples:_
+- Accept: text/html
+```js
+ctx.request.accepts('html')
+// => "html"
+```
+- Accept: text/*, application/json
+```js
+ctx.request.accepts('html')
+// => "html"
+ctx.request.accepts('text/html')
+// => "text/html"
+ctx.request.accepts('json', 'text')
+// => "json"
+ctx.request.accepts('application/json')
+// => "application/json"
+```
+- Accept: text/*, application/json
+```js
+ctx.request.accepts('image/png')
+// => false
+ctx.request.accepts('png')
+// => false
+```
+- Accept: text/*;q=.5, application/json
+```js
+ctx.request.accepts(['html', 'json'])
+// => "json"
+ctx.request.accepts('html', 'json')
+// => "json"
+```
+- Accept: application/*;q=0.2, image/jpeg;q=0.8, text/html, text/plain
+```js
+ctx.request.accepts([
+  "text/html", "text/plain",
+  "image/jpeg", "application/*",
+])
+```
+  </td>
+ </tr>
+ <tr>
+  <td rowSpan="3" align="center"><ins>get</ins></td>
+  <td><em>(header: string) => string</em></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>
+
+Return request header. The `Referrer` header field is special-cased, both `Referrer` and `Referer` are interchangeable.<br/>
+<kbd><strong>header*</strong></kbd> <em>`string`</em>: The name of the header to get.
+```js
+ctx.request.get('Content-Type') // => "text/plain"
+ctx.request.get('content-type') //  => "text/plain"
+ctx.request.get('Something') // => undefined
+```
+  </td>
+ </tr>
+ <tr>
+  <td rowSpan="3" align="center"><ins>is</ins></td>
+  <td><em>(type: (!Array&lt;string&gt; | string), ...types: string[]) => (string | boolean | null)</em></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>
+
+Check if the incoming request contains the "Content-Type" header field, and it contains any of the give mime `type`s. If there is no request body, `null` is returned. If there is no content type, `false` is returned. Otherwise, it returns the first `type` that matches.<br/>
+<kbd><strong>type*</strong></kbd> <em><code>(!Array&lt;string&gt; \| string)</code></em>: The type to check as a parameter, or multiple types as an array.<br/>
+<kbd>...types</kbd> <em>`string`</em> (optional): Types to check as parameters.
+_Examples_:
+- With Content-Type: text/html; charset=utf-8
+```js
+ctx.request.is('html')
+// => 'html'
+ctx.request.is('text/html')
+// => 'text/html'
+ctx.request.is('text/*', 'application/json')
+// => 'text/html'
+```
+- When Content-Type is application/json
+```js
+ctx.request.is('json', 'urlencoded')
+// => 'json'
+ctx.request.is('application/json')
+// => 'application/json'
+ctx.request.is('html', 'application/*')
+// => 'application/json'
+ctx.request.is('html')
+// => false
+```
   </td>
  </tr>
 </table>

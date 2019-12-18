@@ -1,6 +1,6 @@
 Similarly to the request, the response API is accessed from `ctx.request`, but some methods are also available in the `ctx` itself.
 
-<strong><a name="type-_goacontextdelegatedresponse">`_goa.ContextDelegatedResponse`</a></strong>: The response API available via Context.
+__<a name="type-contextdelegatedresponse">`ContextDelegatedResponse`</a>__: The response API available via Context.
 <table>
  <thead><tr>
   <th>Name</th>
@@ -126,14 +126,12 @@ this.response.etag = 'W/"123456789"'
  </tr>
  <tr>
   <td rowSpan="3" align="center"><ins>attachment</ins></td>
-  <td><em>(filename: string, options: !_goa.ContentDisposition) => void</em></td>
+  <td><em>(filename: string, options: !ContentDisposition) => void</em></td>
  </tr>
  <tr></tr>
  <tr>
   <td>
-   Set Content-Disposition header to "attachment" with optional <code>filename</code>.<br/>
-   <kbd><strong>filename*</strong></kbd> <em><code>string</code></em>: The filename.<br/>
-   <kbd><strong>options*</strong></kbd> <em><code>!_goa.ContentDisposition</code></em>: Options.
+   Set Content-Disposition header to "attachment" with optional <code>filename</code>.
   </td>
  </tr>
  <tr>
@@ -143,10 +141,9 @@ this.response.etag = 'W/"123456789"'
  <tr></tr>
  <tr>
   <td>
+   Perform a 302 redirect to <code>url</code>. The string "back" is special-cased to provide Referrer support, when Referrer is not present <code>alt</code> or "/" is used.
 
-Perform a 302 redirect to `url`. The string "back" is special-cased to provide Referrer support, when Referrer is not present `alt` or "/" is used.
-
-_Examples_:
+   <em>Examples</em>:
 
 ```js
 this.redirect('back')
@@ -154,9 +151,6 @@ this.redirect('back', '/index.html')
 this.redirect('/login')
 this.redirect('http://google.com')
 ```
-<br/>
-<kbd><strong>url*</strong></kbd> <em>`string`</em>: The URL to redirect to.<br/>
-<kbd>referrer</kbd> <em>`string`</em> (optional): The referrer to set when redirecting.
   </td>
  </tr>
  <tr>
@@ -166,8 +160,7 @@ this.redirect('http://google.com')
  <tr></tr>
  <tr>
   <td>
-   Remove header <code>field</code>.<br/>
-   <kbd><strong>field*</strong></kbd> <em><code>string</code></em>: The name of the header to remove.
+   Remove header <code>field</code>.
   </td>
  </tr>
  <tr>
@@ -177,19 +170,15 @@ this.redirect('http://google.com')
  <tr></tr>
  <tr>
   <td>
+   Set header <code>field</code> to <code>val</code>, or pass an object of header fields.
 
-Set header `field` to `val`, or pass an object of header fields.
-
-_Examples_:
+   <em>Examples</em>:
 
 ```js
 this.set('Foo', ['bar', 'baz'])
 this.set('Accept', 'application/json')
 this.set({ Accept: 'text/plain', 'X-API-Key': 'tobi' })
 ```
-<br/>
-<kbd><strong>field*</strong></kbd> <em><code>(string \| !Object)</code></em>: The field to set, or an object of header fields.<br/>
-<kbd>val</kbd> <em><code>(string \| !Array \| number)</code></em> (optional): The value to set, when passing a single field.
   </td>
  </tr>
  <tr>
@@ -199,8 +188,7 @@ this.set({ Accept: 'text/plain', 'X-API-Key': 'tobi' })
  <tr></tr>
  <tr>
   <td>
-   Vary on <code>field</code>.<br/>
-   <kbd><strong>field*</strong></kbd> <em><code>string</code></em>: The name of the header to vary on.
+   Vary on <code>field</code>.
   </td>
  </tr>
  <tr>
@@ -210,10 +198,9 @@ this.set({ Accept: 'text/plain', 'X-API-Key': 'tobi' })
  <tr></tr>
  <tr>
   <td>
+   Append additional header <code>field</code> with value <code>val</code>.
 
-Append additional header `field` with value `val`.
-
-_Examples_:
+   <em>Examples</em>:
 
 ```js
 this.append('Link', ['<http://localhost>',
@@ -221,9 +208,6 @@ this.append('Link', ['<http://localhost>',
 this.append('Set-Cookie', 'foo=bar; Path=/; HttpOnly')
 this.append('Warning', '199 Miscellaneous warning')
 ```
-<br/>
-<kbd><strong>field*</strong></kbd> <em>`string`</em>: The header name to append values to.<br/>
-<kbd><strong>val*</strong></kbd> <em><code>(string \| !Array)</code></em>: The value or values to append.
   </td>
  </tr>
  <tr>
@@ -240,7 +224,7 @@ this.append('Warning', '199 Miscellaneous warning')
 
 The rest of the properties not delegated to the context, can only be referenced from the `ctx.request` object.
 
-<strong><a name="type-_goabaseresponse">`_goa.BaseResponse`</a> extends <a href="#type-_goacontextdelegatedresponse" title="The response API available via Context.">`_goa.ContextDelegatedResponse`</a></strong>: The additional API not available via Context.
+__<a name="type-baseresponse">`BaseResponse`</a> extends <a href="#type-contextdelegatedresponse" title="The response API available via Context.">`ContextDelegatedResponse`</a>__: The additional API not available via Context.
 <table>
  <thead><tr>
   <th>Name</th>
@@ -306,7 +290,7 @@ this.get('content-type') // => "text/plain"
  </tr>
 </table>
 
-<strong><a name="type-_goaresponse">`_goa.Response`</a> extends <a href="#type-_goabaseresponse" title="The additional API not available via Context.">`_goa.BaseResponse`</a></strong>: The response object.
+__<a name="type-response">`Response`</a> extends <a href="#type-baseresponse" title="The additional API not available via Context.">`BaseResponse`</a>__: The response object.
 <table>
  <thead><tr>
   <th>Name</th>
@@ -314,7 +298,7 @@ this.get('content-type') // => "text/plain"
  </tr></thead>
  <tr>
   <td rowSpan="3" align="center"><ins>app</ins></td>
-  <td><em><a href="Application#type-_goaapplication" title="The application interface.">!_goa.Application</a></em></td>
+  <td><em><a href="Application#type-application" title="The application interface.">!Application</a></em></td>
  </tr>
  <tr></tr>
  <tr>
@@ -324,7 +308,7 @@ this.get('content-type') // => "text/plain"
  </tr>
  <tr>
   <td rowSpan="3" align="center"><ins>ctx</ins></td>
-  <td><em><a href="Context#type-_goacontext" title="The context object for each request.">!_goa.Context</a></em></td>
+  <td><em><a href="Context#type-context" title="The context object for each request.">!Context</a></em></td>
  </tr>
  <tr></tr>
  <tr>
@@ -334,7 +318,7 @@ this.get('content-type') // => "text/plain"
  </tr>
  <tr>
   <td rowSpan="3" align="center"><ins>request</ins></td>
-  <td><em><a href="Request#type-_goarequest" title="The request object.">!_goa.Request</a></em></td>
+  <td><em><a href="Request#type-request" title="The request object.">!Request</a></em></td>
  </tr>
  <tr></tr>
  <tr>
