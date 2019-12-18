@@ -102,26 +102,6 @@ app.on('error', (err) => {
   </td>
  </tr>
  <tr>
-  <td rowSpan="3" align="center"><ins>callback</ins></td>
-  <td colSpan="2"><em>() => function(<a href="https://nodejs.org/api/http.html#http_class_http_incomingmessage" title="A readable stream that receives data from the client in chunks. The first argument of the http.Server.on(&quot;request&quot;) event.">!http.IncomingMessage</a>, <a href="https://nodejs.org/api/http.html#http_class_http_serverresponse" title="A writable stream that communicates data to the client. The second argument of the http.Server.on(&quot;request&quot;) event.">!http.ServerResponse</a>)</em></td>
- </tr>
- <tr></tr>
- <tr>
-  <td colSpan="2">
-   Returns the request handler callback for node's native http/http2 server composed of the installed middleware.
-  </td>
- </tr>
- <tr>
-  <td rowSpan="3" align="center"><ins>createContext</ins></td>
-  <td colSpan="2"><em>(arg0: <a href="https://nodejs.org/api/http.html#http_class_http_incomingmessage" title="A readable stream that receives data from the client in chunks. The first argument of the http.Server.on(&quot;request&quot;) event.">!http.IncomingMessage</a>, arg1: <a href="https://nodejs.org/api/http.html#http_class_http_serverresponse" title="A writable stream that communicates data to the client. The second argument of the http.Server.on(&quot;request&quot;) event.">!http.ServerResponse</a>) => ?</em></td>
- </tr>
- <tr></tr>
- <tr>
-  <td colSpan="2">
-   <code>＠private</code> Initialize a new context.
-  </td>
- </tr>
- <tr>
   <td rowSpan="3" align="center"><ins>subdomainOffset</ins></td>
   <td><em>number</em></td>
   <td rowSpan="3">-</td>
@@ -150,6 +130,26 @@ app.on('error', (err) => {
  <tr>
   <td colSpan="2">
    Use the given middleware <code>fn</code>. Old-style middleware will be converted.
+  </td>
+ </tr>
+ <tr>
+  <td rowSpan="3" align="center"><ins>callback</ins></td>
+  <td colSpan="2"><em>() => function(<a href="https://nodejs.org/api/http.html#http_class_http_incomingmessage" title="A readable stream that receives data from the client in chunks. The first argument of the http.Server.on(&quot;request&quot;) event.">!http.IncomingMessage</a>, <a href="https://nodejs.org/api/http.html#http_class_http_serverresponse" title="A writable stream that communicates data to the client. The second argument of the http.Server.on(&quot;request&quot;) event.">!http.ServerResponse</a>)</em></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td colSpan="2">
+   Returns the request handler callback for node's native http/http2 server composed of the installed middleware.
+  </td>
+ </tr>
+ <tr>
+  <td rowSpan="3" align="center"><ins>createContext</ins></td>
+  <td colSpan="2"><em>(req: <a href="https://nodejs.org/api/http.html#http_class_http_incomingmessage" title="A readable stream that receives data from the client in chunks. The first argument of the http.Server.on(&quot;request&quot;) event.">!http.IncomingMessage</a>, res: <a href="https://nodejs.org/api/http.html#http_class_http_serverresponse" title="A writable stream that communicates data to the client. The second argument of the http.Server.on(&quot;request&quot;) event.">!http.ServerResponse</a>) => <a href="Context#type-context" title="The context object for each request.">!Context</a></em></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td colSpan="2">
+   <code>＠private</code> Initialize a new context.
   </td>
  </tr>
  <tr>
