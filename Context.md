@@ -139,12 +139,13 @@ __<a name="type-context">`Context`</a> extends <a href="#type-contextdelegatedre
  </tr>
  <tr>
   <td rowSpan="3" align="center"><ins>assert</ins></td>
-  <td><em>(value: *, status: number, message?: string, opts?: !Object) => ?</em></td>
+  <td><em>(value: *, status?: number, message?: string, opts?: !Object) => void</em></td>
  </tr>
  <tr></tr>
  <tr>
   <td>
-   Similar to .throw(), adds assertion.
+
+Similar to .throw(), adds assertion.
 ```js
 ctx.assert(ctx.user, 401, 'Please login!')
 ```
