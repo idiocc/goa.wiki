@@ -109,7 +109,7 @@ __<a name="type-context">`Context`</a> extends <a href="#type-contextdelegatedre
  </tr>
  <tr>
   <td rowSpan="3" align="center"><ins>req</ins></td>
-  <td><em><a href="https://nodejs.org/api/http.html#http_class_http_incomingmessage" title="A readable stream that receives data from the client in chunks. The first argument of the http.Server.on(&quot;request&quot;) event.">!http.IncomingMessage</a></em></td>
+  <td><em><a href="https://nodejs.org/api/http.html#http_class_http_incomingmessage" title="A readable stream that receives data from the client in chunks. The first argument of the http.Server.on(&quot;request&quot;) event."><img src=".documentary/type-icons/node-odd.png" alt="Node.JS Docs">!http.IncomingMessage</a></em></td>
  </tr>
  <tr></tr>
  <tr>
@@ -119,7 +119,7 @@ __<a name="type-context">`Context`</a> extends <a href="#type-contextdelegatedre
  </tr>
  <tr>
   <td rowSpan="3" align="center"><ins>res</ins></td>
-  <td><em><a href="https://nodejs.org/api/http.html#http_class_http_serverresponse" title="A writable stream that communicates data to the client. The second argument of the http.Server.on(&quot;request&quot;) event.">!http.ServerResponse</a></em></td>
+  <td><em><a href="https://nodejs.org/api/http.html#http_class_http_serverresponse" title="A writable stream that communicates data to the client. The second argument of the http.Server.on(&quot;request&quot;) event."><img src=".documentary/type-icons/node-even.png" alt="Node.JS Docs">!http.ServerResponse</a></em></td>
  </tr>
  <tr></tr>
  <tr>
@@ -221,7 +221,7 @@ __<a name="type-contextdelegatedresponse">`ContextDelegatedResponse`</a>__: The 
  </tr>
  <tr>
   <td rowSpan="3" align="center"><ins>body</ins></td>
-  <td><em>(string | !Buffer | Object | <a href="https://nodejs.org/api/stream.html#stream" title="Handles streaming data in Node.JS.">!stream.Stream</a>)</em></td>
+  <td><em>(string | !Buffer | Object | <a href="https://nodejs.org/api/stream.html#stream" title="Handles streaming data in Node.JS."><img src=".documentary/type-icons/node-odd.png" alt="Node.JS Docs">!stream.Stream</a>)</em></td>
  </tr>
  <tr></tr>
  <tr>
@@ -432,7 +432,7 @@ __<a name="type-contextdelegatedrequest">`ContextDelegatedRequest`</a>__: The re
  </tr>
  <tr>
   <td rowSpan="3" align="center"><ins>socket</ins></td>
-  <td><em><a href="https://nodejs.org/api/net.html#net_class_net_socket" title="A two-way communication channel between clients and servers.">net.Socket</a></em></td>
+  <td><em><a href="https://nodejs.org/api/net.html#net_class_net_socket" title="A two-way communication channel between clients and servers."><img src=".documentary/type-icons/node-odd.png" alt="Node.JS Docs">net.Socket</a></em></td>
  </tr>
  <tr></tr>
  <tr>
@@ -565,7 +565,7 @@ __<a name="type-contextdelegatedrequest">`ContextDelegatedRequest`</a>__: The re
  </tr>
  <tr>
   <td rowSpan="3" align="center"><ins>URL</ins></td>
-  <td><em>(<a href="https://nodejs.org/api/url.html#url_class_url" title="Browser-compatible URL class, implemented by following the `WHATWG` URL Standard.">url.URL</a> | Object)</em></td>
+  <td><em>(<a href="https://nodejs.org/api/url.html#url_class_url" title="Browser-compatible URL class, implemented by following the `WHATWG` URL Standard."><img src=".documentary/type-icons/node-even.png" alt="Node.JS Docs">url.URL</a> | Object)</em></td>
  </tr>
  <tr></tr>
  <tr>

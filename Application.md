@@ -124,7 +124,7 @@ app.on('error', (err) => {
  </tr>
  <tr>
   <td rowSpan="3" align="center"><ins>listen</ins></td>
-  <td colSpan="2"><em>(...args: *[]) => <a href="https://nodejs.org/api/http.html#http_class_http_server" title="An HTTP server that extends net.Server to handle network requests.">!http.Server</a></em></td>
+  <td colSpan="2"><em>(...args: *[]) => <a href="https://nodejs.org/api/http.html#http_class_http_server" title="An HTTP server that extends net.Server to handle network requests."><img src=".documentary/type-icons/node-odd.png" alt="Node.JS Docs">!http.Server</a></em></td>
  </tr>
  <tr></tr>
  <tr>
@@ -144,7 +144,7 @@ app.on('error', (err) => {
  </tr>
  <tr>
   <td rowSpan="3" align="center"><ins>callback</ins></td>
-  <td colSpan="2"><em>() => function(<a href="https://nodejs.org/api/http.html#http_class_http_incomingmessage" title="A readable stream that receives data from the client in chunks. The first argument of the http.Server.on(&quot;request&quot;) event.">!http.IncomingMessage</a>, <a href="https://nodejs.org/api/http.html#http_class_http_serverresponse" title="A writable stream that communicates data to the client. The second argument of the http.Server.on(&quot;request&quot;) event.">!http.ServerResponse</a>)</em></td>
+  <td colSpan="2"><em>() => function(<a href="https://nodejs.org/api/http.html#http_class_http_incomingmessage" title="A readable stream that receives data from the client in chunks. The first argument of the http.Server.on(&quot;request&quot;) event."><img src=".documentary/type-icons/node-odd.png" alt="Node.JS Docs">!http.IncomingMessage</a>, <a href="https://nodejs.org/api/http.html#http_class_http_serverresponse" title="A writable stream that communicates data to the client. The second argument of the http.Server.on(&quot;request&quot;) event."><img src=".documentary/type-icons/node-odd.png" alt="Node.JS Docs">!http.ServerResponse</a>)</em></td>
  </tr>
  <tr></tr>
  <tr>
@@ -154,7 +154,7 @@ app.on('error', (err) => {
  </tr>
  <tr>
   <td rowSpan="3" align="center"><ins>createContext</ins></td>
-  <td colSpan="2"><em>(req: <a href="https://nodejs.org/api/http.html#http_class_http_incomingmessage" title="A readable stream that receives data from the client in chunks. The first argument of the http.Server.on(&quot;request&quot;) event.">!http.IncomingMessage</a>, res: <a href="https://nodejs.org/api/http.html#http_class_http_serverresponse" title="A writable stream that communicates data to the client. The second argument of the http.Server.on(&quot;request&quot;) event.">!http.ServerResponse</a>) => <a href="Context#type-context" title="The context object for each request.">!Context</a></em></td>
+  <td colSpan="2"><em>(req: <a href="https://nodejs.org/api/http.html#http_class_http_incomingmessage" title="A readable stream that receives data from the client in chunks. The first argument of the http.Server.on(&quot;request&quot;) event."><img src=".documentary/type-icons/node-even.png" alt="Node.JS Docs">!http.IncomingMessage</a>, res: <a href="https://nodejs.org/api/http.html#http_class_http_serverresponse" title="A writable stream that communicates data to the client. The second argument of the http.Server.on(&quot;request&quot;) event."><img src=".documentary/type-icons/node-even.png" alt="Node.JS Docs">!http.ServerResponse</a>) => <a href="Context#type-context" title="The context object for each request.">!Context</a></em></td>
  </tr>
  <tr></tr>
  <tr>
