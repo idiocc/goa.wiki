@@ -20,7 +20,7 @@ app.on('error', (err) => {
  <tr></tr>
  <tr>
   <td colSpan="2">
-   Constructor method.
+   Creates a new app instance.
   </td>
  </tr>
  <tr>
