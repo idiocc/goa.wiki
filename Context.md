@@ -492,7 +492,7 @@ __<a name="type-contextdelegatedrequest">`ContextDelegatedRequest`</a>__: The re
  </tr>
  <tr>
   <td rowSpan="3" align="center"><ins>accept</ins></td>
-  <td><em><a href="https://github.com/idiocc/accepts/wiki/Accepts#type-_goaaccepts" title="The _Accepts_ API.">Accepts</a></em></td>
+  <td><em><a href="https://github.com/idiocc/accepts/wiki/Accepts#type-accepts" title="Higher-Level Content Negotiation.">Accepts</a></em></td>
  </tr>
  <tr></tr>
  <tr>
