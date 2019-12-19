@@ -221,7 +221,7 @@ __<a name="type-contextdelegatedresponse">`ContextDelegatedResponse`</a>__: The 
  </tr>
  <tr>
   <td rowSpan="3" align="center"><ins>body</ins></td>
-  <td><em>(string | !Buffer | Object | <a href="https://nodejs.org/api/stream.html#stream" title="Body can be set as a stream to send data to clients.">!stream.Stream</a>)</em></td>
+  <td><em>(string | !Buffer | Object | <a href="https://nodejs.org/api/stream.html#stream" title="Handles streaming data in Node.JS.">!stream.Stream</a>)</em></td>
  </tr>
  <tr></tr>
  <tr>
@@ -432,7 +432,7 @@ __<a name="type-contextdelegatedrequest">`ContextDelegatedRequest`</a>__: The re
  </tr>
  <tr>
   <td rowSpan="3" align="center"><ins>socket</ins></td>
-  <td><em><a href="https://nodejs.org/api/net.html#net_class_net_socket" title="The socket underlying the request.">net.Socket</a></em></td>
+  <td><em><a href="https://nodejs.org/api/net.html#net_class_net_socket" title="A two-way communication channel between clients and servers.">net.Socket</a></em></td>
  </tr>
  <tr></tr>
  <tr>

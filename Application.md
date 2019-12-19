@@ -91,7 +91,7 @@ app.on('error', (err) => {
  </tr>
  <tr>
   <td rowSpan="3" align="center"><ins>keys</ins></td>
-  <td><em>!(<a href="https://github.com/idiocc/cookies/wiki/Keygrip#type-_goakeygrip" title="Keygrip is a tool to encrypt sessions using a set of keys">Keygrip</a> | Array&lt;string&gt;)</em></td>
+  <td><em>!(<a href="https://github.com/idiocc/cookies/wiki/Keygrip#type-keygrip" title="Keygrip is a tool to encrypt sessions using a set of keys">Keygrip</a> | Array&lt;string&gt;)</em></td>
   <td rowSpan="3">-</td>
  </tr>
  <tr></tr>
