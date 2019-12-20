@@ -117,12 +117,12 @@ ctx.response.etag = 'W/"123456789"'
  </tr>
  <tr>
   <td rowSpan="3" align="center"><ins>attachment</ins></td>
-  <td><em>(filename: string, options: !ContentDisposition) => void</em></td>
+  <td><em>(filename?: string, options?: <a href="#type-contentdisposition" title="Options for setting the attachment.">!ContentDisposition</a>) => void</em></td>
  </tr>
  <tr></tr>
  <tr>
   <td>
-   Set Content-Disposition header to "attachment" with optional <code>filename</code>.
+   Set <strong>Content-Disposition</strong> header to "attachment" with optional <code>filename</code>.
   </td>
  </tr>
  <tr>
@@ -210,6 +210,15 @@ ctx.response.append('Warning', '199 Miscellaneous warning')
 </table>
 
 The rest of the properties not delegated to the context, can only be referenced from the `ctx.request` object.
+
+<details>
+ <summary><strong><a name="type-contentdisposition"><code>ContentDisposition</code></a></strong>: Options for setting the attachment.</summary>
+
+|   Name   |             Type             |    Description     |   Default    |
+| -------- | ---------------------------- | ------------------ | ------------ |
+| type     | <em>string</em>              | The type.          | `attachment` |
+| fallback | <em>(boolean \| string)</em> | Fallback filename. | `true`       |
+</details>
 
 __<a name="type-baseresponse">`BaseResponse`</a> extends <a href="#type-contextdelegatedresponse" title="The response API available via Context.">`ContextDelegatedResponse`</a>__: The additional API not available via Context.
 <table>

@@ -310,12 +310,12 @@ ctx.response.etag = 'W/"123456789"'
  </tr>
  <tr>
   <td rowSpan="3" align="center"><ins>attachment</ins></td>
-  <td><em>(filename: string, options: !ContentDisposition) => void</em></td>
+  <td><em>(filename?: string, options?: <a href="Response#type-contentdisposition" title="Options for setting the attachment.">!ContentDisposition</a>) => void</em></td>
  </tr>
  <tr></tr>
  <tr>
   <td>
-   Set Content-Disposition header to "attachment" with optional <code>filename</code>.
+   Set <strong>Content-Disposition</strong> header to "attachment" with optional <code>filename</code>.
   </td>
  </tr>
  <tr>
