@@ -6,7 +6,7 @@ app.on('error', (err) => {
 })
 ```
 
-<strong><a name="type-application">`Application`</a> extends <a title="Emits named events that cause listeners to be called." href="https://nodejs.org/api/events.html#events_class_eventemitter">`events.EventEmitter`</a></strong>: The application interface.
+<strong><a name="type-application">`Application`</a> extends <a href="https://nodejs.org/api/events.html#events_class_eventemitter" title="Emits named events that cause listeners to be called."><code><img src=".documentary/type-icons/node.png" alt="Node.JS Docs">events.EventEmitter</code></a></strong>: The application interface.
 <table>
  <thead><tr>
   <th>Name</th>
@@ -114,12 +114,14 @@ app.on('error', (err) => {
  <tr>
   <td rowSpan="3" align="center"><ins>subdomainOffset</ins></td>
   <td><em>number</em></td>
-  <td rowSpan="3">-</td>
+  <td rowSpan="3"><code>2</code></td>
  </tr>
  <tr></tr>
  <tr>
   <td>
-   For example, if the domain is "tobi.ferrets.example.com": If <code>app.subdomainOffset</code> is not set, request.subdomains is <code>["ferrets", "tobi"]</code>. If <code>app.subdomainOffset</code> is 3, request.subdomains is <code>["tobi"]</code>.
+   For example, if the domain is <em>tobi.ferrets.example.com</em>:
+   <li>if <code>app.subdomainOffset</code> is not set, request.subdomains is <code>["ferrets", "tobi"]</code>.</li>
+   <li>if <code>app.subdomainOffset</code> is 3, request.subdomains is <code>["tobi"]</code>.</li>
   </td>
  </tr>
  <tr>
@@ -149,7 +151,7 @@ app.on('error', (err) => {
  <tr></tr>
  <tr>
   <td colSpan="2">
-   Returns the request handler callback for node's native http/http2 server composed of the installed middleware.
+   Returns the request handler callback for Node's native <em>http/http2</em> server composed of the installed middleware.
   </td>
  </tr>
  <tr>
