@@ -197,7 +197,7 @@ app.on('error', (err) => {
 </table>
 
 
-<h2 id="type-middleware"><code><ins>Middleware</ins>(</code><sub><br/>&nbsp;&nbsp;`ctx: !Context,`<br/>&nbsp;&nbsp;`next=: !Function,`<br/></sub><code>): <i>(!Promise|void)</i></code></h2>
+<h2><a href="#type-middleware"><code><ins>Middleware</ins>(</code><sub><br/>&nbsp;&nbsp;`ctx: !Context,`<br/>&nbsp;&nbsp;`next=: !Function,`<br/></sub><code>): <i>(!Promise|void)</i></code></a></h2>
 The function to handle requests which can be installed with the `.use` method.
 
  - <kbd><strong>ctx*</strong></kbd> <em><code><a href="Context#type-context" title="The context object for each request.">!Context</a></code></em>: The context.
