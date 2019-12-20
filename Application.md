@@ -36,7 +36,7 @@ app.on('error', (err) => {
  </tr>
  <tr>
   <td rowSpan="3" align="center"><ins>middleware</ins></td>
-  <td><em>!Array&lt;<a href="#type-middleware" title="The function to handle requests which can be installed with the `.use` method.">!Middleware</a>&gt;</em></td>
+  <td><em>!Array&lt;<a href="#middlewarectx-contextnext-function-promisevoid" title="The function to handle requests which can be installed with the `.use` method.">!Middleware</a>&gt;</em></td>
   <td rowSpan="3"><code>[]</code></td>
  </tr>
  <tr></tr>
@@ -136,7 +136,7 @@ app.on('error', (err) => {
  </tr>
  <tr>
   <td rowSpan="3" align="center"><ins>use</ins></td>
-  <td colSpan="2"><em>(middleware: <a href="#type-middleware" title="The function to handle requests which can be installed with the `.use` method.">!Middleware</a>) => <a href="#type-application" title="The application interface.">!Application</a></em></td>
+  <td colSpan="2"><em>(middleware: <a href="#middlewarectx-contextnext-function-promisevoid" title="The function to handle requests which can be installed with the `.use` method.">!Middleware</a>) => <a href="#type-application" title="The application interface.">!Application</a></em></td>
  </tr>
  <tr></tr>
  <tr>
