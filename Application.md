@@ -15,7 +15,7 @@ app.on('error', (err) => {
  </tr></thead>
  <tr>
   <td rowSpan="3" align="center"><ins>constructor</ins></td>
-  <td colSpan="2"><em>new () => <a href="#type-application" title="The application interface.">Application</a></em></td>
+  <td colSpan="2"><em>new (options?: <a href="#type-applicationoptions" title="Options for the application constructor.">ApplicationOptions</a>) => <a href="#type-application" title="The application interface.">Application</a></em></td>
  </tr>
  <tr></tr>
  <tr>
@@ -195,6 +195,72 @@ app.on('error', (err) => {
   </td>
  </tr>
 </table>
+
+
+<details>
+ <summary><strong><a name="type-applicationoptions"><code>ApplicationOptions</code></a></strong>: Options for the application constructor.</summary>
+<table>
+ <thead><tr>
+  <th>Name</th>
+  <th>Type &amp; Description</th>
+  <th>Default</th>
+ </tr></thead>
+ <tr>
+  <td rowSpan="3" align="center">proxy</td>
+  <td><em>boolean</em></td>
+  <td rowSpan="3"><code>false</code></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>
+   Whether the app should start in a proxy mode.
+  </td>
+ </tr>
+ <tr>
+  <td rowSpan="3" align="center">subdomainOffset</td>
+  <td><em>number</em></td>
+  <td rowSpan="3"><code>2</code></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>
+   The offset for subdomains.
+  </td>
+ </tr>
+ <tr>
+  <td rowSpan="3" align="center">env</td>
+  <td><em>string</em></td>
+  <td rowSpan="3">-</td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>
+   App environment. The default is <code>process.env.NODE_ENV || 'development'</code>.
+  </td>
+ </tr>
+ <tr>
+  <td rowSpan="3" align="center">keys</td>
+  <td><em>!(<a href="https://github.com/idiocc/cookies/wiki/Keygrip#type-keygrip" title="Signing and verifying data (such as cookies or URLs) through a rotating credential system.">Keygrip</a> | Array&lt;string&gt;)</em></td>
+  <td rowSpan="3">-</td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td>
+   The keys for cookies, or a <em>Keygrip</em> instance.
+  </td>
+ </tr>
+ <tr>
+  <td rowSpan="3" align="center">Context</td>
+  <td colSpan="2"><em>new () => <a href="Context#type-context" title="The context object for each request.">!Context</a></em></td>
+ </tr>
+ <tr></tr>
+ <tr>
+  <td colSpan="2">
+   The custom context constructor.
+  </td>
+ </tr>
+</table>
+</details>
 
 
 ## <code><ins>Middleware</ins>(</code><sub><br/>&nbsp;&nbsp;`ctx: !Context,`<br/>&nbsp;&nbsp;`next=: !Function,`<br/></sub><code>): <i>(!Promise|void)</i></code>
