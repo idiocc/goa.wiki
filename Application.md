@@ -251,7 +251,7 @@ app.on('error', (err) => {
  </tr>
  <tr>
   <td rowSpan="3" align="center">Context</td>
-  <td colSpan="2"><em>new () => <a href="Context#type-context" title="The context object for each request.">!Context</a></em></td>
+  <td colSpan="2"><em>new () => <a href="Context#type-context" title="The context object for each request.">Context</a></em></td>
  </tr>
  <tr></tr>
  <tr>
